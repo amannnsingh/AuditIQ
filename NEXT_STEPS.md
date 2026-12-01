@@ -1,7 +1,5 @@
 # Next steps
 
-Phase 8B is underway. The owner approved MIT licensing for original project materials and a public GitHub repository named AuditIQ. See the [publication checkpoint](PHASE8_PROGRESS.md) and [publication checklist](docs/github_publication_checklist.md).
+Phase 8B is complete. The public [AuditIQ repository](https://github.com/amannnsingh/AuditIQ) contains the reviewed source release, editable Power BI definitions, documentation and aggregate screenshots. Raw and working PaySim records, imported PBIX, local credentials and investigation data remain local.
 
-After confirming the copyright holder and authenticating through GitHub's browser flow, review the staged files, create the initial commit, and verify the public remote. Keep raw PaySim rows, labels, private records and imported Power BI files local.
-
-Phase 8C and deployment await separate approval.
+Await explicit approval for Phase 8C or any deployment. The [deployment strategy](docs/deployment_strategy.md) describes the proposed read-only aggregate demo.

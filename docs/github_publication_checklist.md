@@ -6,5 +6,6 @@
 - [x] Owner approved MIT licensing for original project materials and a public repository named AuditIQ.
 - [ ] Confirm Kaggle metadata for the exact PaySim release before publishing any derived dataset. Keep acquisition instructions in the repository.
 - [x] Immediately before staging, rerun eligibility and secret scans. Review the staged list and diff with `git diff --cached --name-only` and `git diff --cached --check`. Confirm no credentials, local paths, copied binaries, raw rows or private evidence remain.
-- [ ] Complete browser authentication, establish a non-private Git identity for the commit, and verify audit scope before push.
-- [ ] Publish only after approval. Keep the full application local and require separate approval for any read-only demo deployment.
+- [x] Completed browser authentication and used the authenticated account's GitHub noreply identity for the public commits.
+- [x] Published [AuditIQ](https://github.com/amannnsingh/AuditIQ) after approval. Verified public access, README rendering, both screenshots, MIT, description, topics and the 258-path remote tree.
+- [ ] Obtain separate approval before any deployment.

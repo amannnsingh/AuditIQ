@@ -8,4 +8,4 @@ Phase 7 acceptance is complete. The editable Power BI source includes 70 measure
 
 The corrected local Desktop export is `data/reports/powerbi/AuditIQ-Updated.pbix`. The earlier `AuditIQ.pbix` remains the baseline.
 
-Phase 8B prepares the approved public AuditIQ source publication. Original project materials are MIT licensed. Imported PBIX files, PaySim rows and operational outputs remain local.
+Phase 8B published the reviewed source to [AuditIQ](https://github.com/amannnsingh/AuditIQ). Original project materials are MIT licensed. Imported PBIX files, PaySim rows and operational outputs remain local.

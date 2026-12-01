@@ -20,3 +20,7 @@ Phase 8A local preparation is complete. Publication, source-code licensing, and 
 - Reviewed and staged the 257 approved candidates plus LICENSE. The staged scan passed for 258 paths and 1,080,618 blob bytes at this checkpoint. Git's staged whitespace check passed.
 - Installed checksum-verified portable GitHub CLI 2.106.0 in ignored local reports storage. Auth status requires the owner to complete the browser sign-in. Initial commit, remote creation and push are pending authentication so the commit can use the verified account's noreply identity.
 - Verified GitHub browser authentication for the intended owner account. GitHub returned 404 for AuditIQ before creation. The initial commit uses the account's GitHub noreply address.
+- Rechecked all 258 index entries and staged blob contents before committing. The final scan found no excluded paths, credential patterns, user home paths, notebook outputs or image EXIF. Git's staged whitespace check passed.
+- Published the initial release to [AuditIQ](https://github.com/amannnsingh/AuditIQ) on main at `8344ed45f22534cbe84ff3aac7bce908ffd5be71`. GitHub reported Public visibility, the approved description, all 12 topics and MIT detection. The remote tree matched all 258 reviewed paths. GitHub rendered the README and both images, and public image downloads matched the approved screenshot bytes.
+
+Phase 8B publication is complete. Phase 8C and deployment await approval.
