@@ -13,4 +13,4 @@ For a future hosted subset, import approved reporting aggregates only, store cre
 
 The local PostgreSQL database measured 540,252,703 bytes (about 515 MiB) before any hosted migration or growth allowance. This exceeds the documented Supabase free database allowance. Neon has more advertised storage, but importing the full operational database would expose unnecessary records and couple the demo to a second service.
 
-This is a feasibility assessment. Account creation, deployment, export and public exposure require later approval.
+Phase 8C deployed the approved aggregate-only [public demo](https://auditiq-amannnsingh.streamlit.app/) on Community Cloud with Python 3.12 and no secrets. [Deployment and aggregate reproduction](../public_demo/README.md)

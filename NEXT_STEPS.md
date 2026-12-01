@@ -1,5 +1,5 @@
 # Next steps
 
-Phase 8B is complete. The public [AuditIQ repository](https://github.com/amannnsingh/AuditIQ) contains the reviewed source release, editable Power BI definitions, documentation and aggregate screenshots. Raw and working PaySim records, imported PBIX, local credentials and investigation data remain local.
+Phase 8C is complete. The [public Audit IQ demo](https://auditiq-amannnsingh.streamlit.app/) runs on free Streamlit Community Cloud from `public_demo/app.py`. Free apps may hibernate after 12 hours without traffic. Viewers can wake the app using the on-screen control.
 
-Phase 8C deployment is approved. The isolated demo uses `public_demo/app.py` with no cloud secrets. The deployment checkpoint is recorded in [Phase 8 progress](PHASE8_PROGRESS.md). The [deployment strategy](docs/deployment_strategy.md) describes the proposed read-only aggregate demo.
+The full PostgreSQL and Power BI workspace remains local. Use the [public demo guide](public_demo/README.md) for maintenance and the [deployment strategy](docs/deployment_strategy.md) for the operating boundaries.

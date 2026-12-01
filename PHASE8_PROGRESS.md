@@ -32,3 +32,9 @@ Phase 8B publication is complete. Phase 8C and deployment await approval.
 - Implemented the read-only Streamlit experience with cohort-specific financial and audit views, fixed Holdout strategy comparison, confusion matrix, ranking summaries and provenance.
 - Exported 16,259 bytes of attributed aggregate data via a read-only PostgreSQL transaction. Counts and values reconciled across breakdowns, controls matched finding totals, and the frozen fingerprint and evaluation cohort matched.
 - Passed both standalone demo tests, including cohort switching and frozen evaluation isolation. Added local and Community Cloud setup instructions and documented CC BY-SA 4.0 terms for the aggregate bundle.
+- Published the standalone demo on GitHub main at 24591497768f064d96fe7e15b7b741870dafc871. Community Cloud reached its sign-in screen and requires the owner to complete sign-in and any terms before app creation.
+- Signed into Community Cloud, selected Python 3.12, left Secrets empty and submitted the public demo deployment. The chosen subdomain was auditiq-amannnsingh after auditiq was unavailable. Build initially showed in progress.
+- Verified [the live demo](https://auditiq-amannnsingh.streamlit.app/) on Community Cloud. Cloud logs showed Python 3.12.16 and dependency installation from public_demo/requirements.txt. The financial overview rendered Holdout and switched to Development, and the fixed Holdout evaluation retained 40.04% precision, 31.64% recall, 35.35% F1 and 20.52× lift. Risk and controls and Methodology also rendered.
+- Final tests passed 57 local application tests in 21.979 seconds and two public demo tests in 1.810 seconds. Published the live link and documented free-tier hibernation.
+
+Phase 8C is complete. The local PostgreSQL application remains separate.
