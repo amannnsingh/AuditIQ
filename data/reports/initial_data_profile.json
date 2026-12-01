@@ -1,0 +1,124 @@
+{
+  "original_filename": "PS_20174392719_1491204439457_log.csv",
+  "source_size_bytes": 493534783,
+  "source_sha256": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+  "rows": 6362620,
+  "columns": 11,
+  "source_header": [
+    "step",
+    "type",
+    "amount",
+    "nameOrig",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "nameDest",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "isFraud",
+    "isFlaggedFraud"
+  ],
+  "column_data_types": {
+    "step": "integer",
+    "type": "text",
+    "amount": "decimal",
+    "nameOrig": "text",
+    "oldbalanceOrg": "decimal",
+    "newbalanceOrig": "decimal",
+    "nameDest": "text",
+    "oldbalanceDest": "decimal",
+    "newbalanceDest": "decimal",
+    "isFraud": "integer",
+    "isFlaggedFraud": "integer"
+  },
+  "missing_values": {
+    "step": 0,
+    "type": 0,
+    "amount": 0,
+    "nameOrig": 0,
+    "oldbalanceOrg": 0,
+    "newbalanceOrig": 0,
+    "nameDest": 0,
+    "oldbalanceDest": 0,
+    "newbalanceDest": 0,
+    "isFraud": 0,
+    "isFlaggedFraud": 0
+  },
+  "exact_duplicate_rows_beyond_first": 0,
+  "transaction_types": [
+    {
+      "value": "CASH_IN",
+      "rows": 1399284
+    },
+    {
+      "value": "CASH_OUT",
+      "rows": 2237500
+    },
+    {
+      "value": "DEBIT",
+      "rows": 41432
+    },
+    {
+      "value": "PAYMENT",
+      "rows": 2151495
+    },
+    {
+      "value": "TRANSFER",
+      "rows": 532909
+    }
+  ],
+  "fraud_labels": {
+    "isFraud": [
+      {
+        "value": "0",
+        "rows": 6354407
+      },
+      {
+        "value": "1",
+        "rows": 8213
+      }
+    ],
+    "isFlaggedFraud": [
+      {
+        "value": "0",
+        "rows": 6362604
+      },
+      {
+        "value": "1",
+        "rows": 16
+      }
+    ]
+  },
+  "amount_statistics": {
+    "count": 6362620,
+    "sum": 1144392944759.7314,
+    "min": 0.0,
+    "max": 92445516.64,
+    "mean": 179861.90354912463,
+    "sample_stddev": 603858.2314629385,
+    "quartiles": [
+      13389.57,
+      74871.94,
+      208721.47750000004
+    ]
+  },
+  "step_range": [
+    1,
+    743
+  ],
+  "unique_senders": 6353307,
+  "unique_recipients": 2722362,
+  "working_dataset": {
+    "start_step": 1,
+    "end_step": 10,
+    "rows": 108717,
+    "target_rows": 100000,
+    "audit_columns_including_source_row_id": 10,
+    "evaluation_columns_including_source_row_id": 3
+  },
+  "provenance": {
+    "source_url": "https://www.kaggle.com/datasets/ealaxi/paysim1",
+    "license": "CC BY-SA 4.0",
+    "acquisition_date": "2026-12-01",
+    "data_kind": "Simulated mobile-money transactions"
+  }
+}

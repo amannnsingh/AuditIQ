@@ -1,0 +1,71 @@
+// True Positives
+True Positives =
+VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[tp]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+
+// False Positives
+False Positives =
+VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[fp]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+
+// True Negatives
+True Negatives =
+VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[tn]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+
+// False Negatives
+False Negatives =
+VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[fn]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+
+// Precision
+Precision =
+VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[precision]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+
+// Recall
+Recall =
+VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[recall]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+
+// F1 Score
+F1 Score =
+VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[f1]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+
+// Specificity
+Specificity =
+VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[specificity]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+
+// False Positive Rate
+False Positive Rate =
+VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[false_positive_rate]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+
+// Lift
+Lift =
+VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[lift]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+
+// Evaluation Review Rate
+Evaluation Review Rate =
+VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[review_rate]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+
+// Fraud-Labelled Transaction Value Coverage
+Fraud-Labelled Transaction Value Coverage =
+VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[value_coverage]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+
+// Review Workload
+Review Workload =
+IF(NOT ISBLANK([True Positives]), [True Positives] + [False Positives])
+
+// Average Precision
+Average Precision =
+CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[average_precision]), FactEvaluationMetrics[family] = "ranking")
+
+// ROC-AUC
+ROC-AUC =
+CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[roc_auc]), FactEvaluationMetrics[family] = "ranking")

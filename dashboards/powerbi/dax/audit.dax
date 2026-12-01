@@ -1,0 +1,63 @@
+// Total Audit Exceptions
+Total Audit Exceptions =
+VAR Run = [Selected Audit]
+RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(COUNTROWS(FactAuditExceptions), TREATAS({Run}, FactAuditExceptions[audit_run_id])), 0))
+
+// Unique Flagged Transactions
+Unique Flagged Transactions =
+VAR Run = [Selected Audit]
+RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(DISTINCTCOUNT(FactAuditExceptions[transaction_key]), TREATAS({Run}, FactAuditExceptions[audit_run_id])), 0))
+
+// Flagged Transaction Value
+Flagged Transaction Value =
+VAR Run = [Selected Audit]
+RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(SUMX(VALUES(FactAuditExceptions[transaction_key]), CALCULATE(MAX(FactAuditExceptions[amount]))), TREATAS({Run}, FactAuditExceptions[audit_run_id])), 0))
+
+// Diagnostic Finding Records
+Diagnostic Finding Records =
+VAR Run = [Selected Audit]
+RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(CALCULATE(COUNTROWS(FactAuditExceptions), FactAuditExceptions[classification] = "diagnostic"), TREATAS({Run}, FactAuditExceptions[audit_run_id])), 0))
+
+// Eligible Transactions
+Eligible Transactions =
+VAR Run = [Selected Audit]
+RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(SUM(FactControlExecution[eligible]), TREATAS({Run}, FactControlExecution[audit_run_id])), 0))
+
+// Evaluated Transactions
+Evaluated Transactions =
+VAR Run = [Selected Audit]
+RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(SUM(FactControlExecution[evaluated]), TREATAS({Run}, FactControlExecution[audit_run_id])), 0))
+
+// Not Applicable Transactions
+Not Applicable Transactions =
+VAR Run = [Selected Audit]
+RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(SUM(FactControlExecution[not_applicable]), TREATAS({Run}, FactControlExecution[audit_run_id])), 0))
+
+// Control Flagged Transactions
+Control Flagged Transactions =
+VAR Run = [Selected Audit]
+RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(SUM(FactControlExecution[flagged]), TREATAS({Run}, FactControlExecution[audit_run_id])), 0))
+
+// Control Exception Records
+Control Exception Records =
+VAR Run = [Selected Audit]
+RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(SUM(FactControlExecution[exception_count]), TREATAS({Run}, FactControlExecution[audit_run_id])), 0))
+
+// Active Controls
+Active Controls =
+VAR Run = [Selected Audit]
+RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(CALCULATE(COUNTROWS(FactControlExecution), FactControlExecution[execution_status] IN {"applicable", "partial"}), TREATAS({Run}, FactControlExecution[audit_run_id])), 0))
+
+// Disabled Controls
+Disabled Controls =
+VAR Run = [Selected Audit]
+RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(CALCULATE(COUNTROWS(FactControlExecution), FactControlExecution[execution_status] = "disabled"), TREATAS({Run}, FactControlExecution[audit_run_id])), 0))
+
+// Control Execution Status
+Control Execution Status =
+VAR Run = [Selected Audit]
+RETURN IF(NOT ISBLANK(Run), CALCULATE(SELECTEDVALUE(FactControlExecution[execution_status]), TREATAS({Run}, FactControlExecution[audit_run_id])))
+
+// Control Exception Rate
+Control Exception Rate =
+DIVIDE([Control Flagged Transactions], [Evaluated Transactions])

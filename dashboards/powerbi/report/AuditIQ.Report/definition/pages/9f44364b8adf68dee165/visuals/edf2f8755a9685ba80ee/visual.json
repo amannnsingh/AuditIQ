@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "edf2f8755a9685ba80ee",
+  "position": {
+    "x": 24,
+    "y": 58,
+    "width": 1552,
+    "height": 32,
+    "z": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Right-click a transaction to drill through, or choose a transaction here. Record case updates in Streamlit.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "color": "#18364B",
+                      "fontSize": "14px",
+                      "fontWeight": "normal"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

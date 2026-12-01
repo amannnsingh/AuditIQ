@@ -1,0 +1,41 @@
+table FactInvestigationEvents
+
+	column event_id
+		dataType: int64
+		sourceColumn: event_id
+		summarizeBy: none
+
+	column case_id
+		dataType: string
+		sourceColumn: case_id
+		summarizeBy: none
+
+	column event_type
+		dataType: string
+		sourceColumn: event_type
+		summarizeBy: none
+
+	column reviewer
+		dataType: string
+		sourceColumn: reviewer
+		summarizeBy: none
+
+	column note
+		dataType: string
+		sourceColumn: note
+		summarizeBy: none
+
+	column event_utc
+		dataType: dateTime
+		sourceColumn: event_utc
+		summarizeBy: none
+
+	partition FactInvestigationEvents = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PgServer, PgDatabase, [CreateNavigationProperties=false]),
+			    Approved = Source{[Schema="public", Item="bi_investigation_events"]}[Data],
+			    Typed = Table.TransformColumnTypes(Approved, {{"event_id", Int64.Type}, {"case_id", type text}, {"event_type", type text}, {"reviewer", type text}, {"note", type text}, {"event_utc", type datetime}}, "en-US")
+			in
+			    Typed

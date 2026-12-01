@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "504a085a9d685e23e6d0",
+  "position": {
+    "x": 1350,
+    "y": 168,
+    "width": 213,
+    "height": 86,
+    "z": 13000,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDataset"
+                    }
+                  },
+                  "Property": "Review Rate"
+                }
+              },
+              "queryRef": "DimDataset.Review Rate",
+              "nativeQueryRef": "Review Rate"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

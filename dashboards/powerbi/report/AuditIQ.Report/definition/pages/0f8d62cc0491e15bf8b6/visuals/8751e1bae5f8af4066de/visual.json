@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "8751e1bae5f8af4066de",
+  "position": {
+    "x": 808,
+    "y": 716,
+    "width": 768,
+    "height": 156,
+    "z": 21000,
+    "tabOrder": 21000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimTransaction"
+                    }
+                  },
+                  "Property": "transaction_key"
+                }
+              },
+              "queryRef": "DimTransaction.transaction_key",
+              "nativeQueryRef": "transaction_key"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTransactions"
+                    }
+                  },
+                  "Property": "source_row_id"
+                }
+              },
+              "queryRef": "FactTransactions.source_row_id",
+              "nativeQueryRef": "source_row_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTransactions"
+                    }
+                  },
+                  "Property": "sender_id"
+                }
+              },
+              "queryRef": "FactTransactions.sender_id",
+              "nativeQueryRef": "sender_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTransactions"
+                    }
+                  },
+                  "Property": "receiver_id"
+                }
+              },
+              "queryRef": "FactTransactions.receiver_id",
+              "nativeQueryRef": "receiver_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTransactions"
+                    }
+                  },
+                  "Property": "amount"
+                }
+              },
+              "queryRef": "FactTransactions.amount",
+              "nativeQueryRef": "amount"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Transaction drill-through'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

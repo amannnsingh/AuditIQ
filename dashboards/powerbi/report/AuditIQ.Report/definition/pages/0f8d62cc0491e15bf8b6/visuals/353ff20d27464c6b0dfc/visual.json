@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "353ff20d27464c6b0dfc",
+  "position": {
+    "x": 908,
+    "y": 168,
+    "width": 213,
+    "height": 86,
+    "z": 11000,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDataset"
+                    }
+                  },
+                  "Property": "Unique Receivers"
+                }
+              },
+              "queryRef": "DimDataset.Unique Receivers",
+              "nativeQueryRef": "Unique Receivers"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

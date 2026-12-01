@@ -1,0 +1,453 @@
+{
+  "postgresql": "19.0",
+  "kpis": [
+    {
+      "dataset": "Development",
+      "scoring_run_id": "4f368d48-f847-4cd2-a9a7-a828b27f1e25",
+      "transactions": 108717,
+      "total_value": "19102540693.86",
+      "average_amount": "175708.87",
+      "exceptions": 67121,
+      "unique_flagged": 57225,
+      "weighted_reviews": 2311,
+      "high_priority": 1349,
+      "medium_priority": 962,
+      "diagnostic_only": 54914,
+      "review_percent": "2.13"
+    },
+    {
+      "dataset": "Holdout",
+      "scoring_run_id": "5502124d-8a1b-473d-adcd-fd4619325df9",
+      "transactions": 29310,
+      "total_value": "4277631833.22",
+      "average_amount": "145944.45",
+      "exceptions": 15135,
+      "unique_flagged": 14201,
+      "weighted_reviews": 647,
+      "high_priority": 452,
+      "medium_priority": 195,
+      "diagnostic_only": 13554,
+      "review_percent": "2.21"
+    }
+  ],
+  "holdout_hourly": [
+    {
+      "simulation_hour": 49,
+      "transactions": 764,
+      "total_value": "54845905.75"
+    },
+    {
+      "simulation_hour": 50,
+      "transactions": 6,
+      "total_value": "3345118.94"
+    },
+    {
+      "simulation_hour": 51,
+      "transactions": 14,
+      "total_value": "8313333.94"
+    },
+    {
+      "simulation_hour": 52,
+      "transactions": 8,
+      "total_value": "19349931.92"
+    },
+    {
+      "simulation_hour": 53,
+      "transactions": 10,
+      "total_value": "12617901.54"
+    },
+    {
+      "simulation_hour": 54,
+      "transactions": 4,
+      "total_value": "3577598.36"
+    },
+    {
+      "simulation_hour": 55,
+      "transactions": 12,
+      "total_value": "4969150.82"
+    },
+    {
+      "simulation_hour": 56,
+      "transactions": 18,
+      "total_value": "21799570.76"
+    },
+    {
+      "simulation_hour": 57,
+      "transactions": 6,
+      "total_value": "3053734.92"
+    },
+    {
+      "simulation_hour": 58,
+      "transactions": 20,
+      "total_value": "40832628.86"
+    },
+    {
+      "simulation_hour": 59,
+      "transactions": 20,
+      "total_value": "25707837.72"
+    },
+    {
+      "simulation_hour": 60,
+      "transactions": 12,
+      "total_value": "5051824.60"
+    },
+    {
+      "simulation_hour": 61,
+      "transactions": 14,
+      "total_value": "10326374.76"
+    },
+    {
+      "simulation_hour": 62,
+      "transactions": 8,
+      "total_value": "4512316.56"
+    },
+    {
+      "simulation_hour": 63,
+      "transactions": 8,
+      "total_value": "4106789.76"
+    },
+    {
+      "simulation_hour": 64,
+      "transactions": 18,
+      "total_value": "14681327.96"
+    },
+    {
+      "simulation_hour": 65,
+      "transactions": 20,
+      "total_value": "16326827.82"
+    },
+    {
+      "simulation_hour": 66,
+      "transactions": 24,
+      "total_value": "43525991.12"
+    },
+    {
+      "simulation_hour": 67,
+      "transactions": 6,
+      "total_value": "2354600.56"
+    },
+    {
+      "simulation_hour": 68,
+      "transactions": 18,
+      "total_value": "29882358.08"
+    },
+    {
+      "simulation_hour": 69,
+      "transactions": 20,
+      "total_value": "41458369.28"
+    },
+    {
+      "simulation_hour": 70,
+      "transactions": 6,
+      "total_value": "2941247.94"
+    },
+    {
+      "simulation_hour": 71,
+      "transactions": 20,
+      "total_value": "13655351.44"
+    },
+    {
+      "simulation_hour": 72,
+      "transactions": 14,
+      "total_value": "59848379.22"
+    },
+    {
+      "simulation_hour": 73,
+      "transactions": 8,
+      "total_value": "2582474.42"
+    },
+    {
+      "simulation_hour": 74,
+      "transactions": 22,
+      "total_value": "33794195.06"
+    },
+    {
+      "simulation_hour": 75,
+      "transactions": 8,
+      "total_value": "5970615.06"
+    },
+    {
+      "simulation_hour": 76,
+      "transactions": 4,
+      "total_value": "4152727.08"
+    },
+    {
+      "simulation_hour": 77,
+      "transactions": 10,
+      "total_value": "35925500.00"
+    },
+    {
+      "simulation_hour": 78,
+      "transactions": 10,
+      "total_value": "11208144.90"
+    },
+    {
+      "simulation_hour": 79,
+      "transactions": 10,
+      "total_value": "6261606.14"
+    },
+    {
+      "simulation_hour": 80,
+      "transactions": 10,
+      "total_value": "2992622.60"
+    },
+    {
+      "simulation_hour": 81,
+      "transactions": 10,
+      "total_value": "10202118.94"
+    },
+    {
+      "simulation_hour": 82,
+      "transactions": 10,
+      "total_value": "35812474.28"
+    },
+    {
+      "simulation_hour": 83,
+      "transactions": 12,
+      "total_value": "10608310.40"
+    },
+    {
+      "simulation_hour": 84,
+      "transactions": 16,
+      "total_value": "36611285.98"
+    },
+    {
+      "simulation_hour": 85,
+      "transactions": 14,
+      "total_value": "25618937.12"
+    },
+    {
+      "simulation_hour": 86,
+      "transactions": 18,
+      "total_value": "53565564.56"
+    },
+    {
+      "simulation_hour": 87,
+      "transactions": 6,
+      "total_value": "2627321.58"
+    },
+    {
+      "simulation_hour": 88,
+      "transactions": 8,
+      "total_value": "34628042.40"
+    },
+    {
+      "simulation_hour": 89,
+      "transactions": 6,
+      "total_value": "2157581.12"
+    },
+    {
+      "simulation_hour": 90,
+      "transactions": 16,
+      "total_value": "20774510.34"
+    },
+    {
+      "simulation_hour": 91,
+      "transactions": 8,
+      "total_value": "4339885.10"
+    },
+    {
+      "simulation_hour": 92,
+      "transactions": 10,
+      "total_value": "3754118.76"
+    },
+    {
+      "simulation_hour": 93,
+      "transactions": 4444,
+      "total_value": "608142230.27"
+    },
+    {
+      "simulation_hour": 94,
+      "transactions": 10372,
+      "total_value": "1286675245.12"
+    },
+    {
+      "simulation_hour": 95,
+      "transactions": 6858,
+      "total_value": "853594039.56"
+    },
+    {
+      "simulation_hour": 96,
+      "transactions": 6350,
+      "total_value": "738547809.80"
+    }
+  ],
+  "holdout_missing_hours": [],
+  "frozen_evaluation": [
+    {
+      "evaluation_run_id": "f7ad87bd-029f-4ed0-8725-bfa5ab7844fb",
+      "evaluation_dataset_id": "dedae8bc-05ba-5c94-8d23-50faa2923902",
+      "family": "ranking",
+      "metric_key": "overall",
+      "prediction_fingerprint": "3c35aa33bc84fd101aac27ef437552b43569d8e547f9825b80e436d520936639",
+      "tp": null,
+      "fp": null,
+      "tn": null,
+      "fn": null,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "specificity": null,
+      "false_positive_rate": null,
+      "lift": null,
+      "review_rate": null,
+      "value_coverage": null,
+      "average_precision": 0.14337072148984284,
+      "roc_auc": 0.6573270533836684
+    },
+    {
+      "evaluation_run_id": "f7ad87bd-029f-4ed0-8725-bfa5ab7844fb",
+      "evaluation_dataset_id": "dedae8bc-05ba-5c94-8d23-50faa2923902",
+      "family": "strategy",
+      "metric_key": "A_all_findings",
+      "prediction_fingerprint": "3c35aa33bc84fd101aac27ef437552b43569d8e547f9825b80e436d520936639",
+      "tp": 416,
+      "fp": 13785,
+      "tn": 14953,
+      "fn": 156,
+      "precision": 0.029293711710442927,
+      "recall": 0.7272727272727273,
+      "f1": 0.056318960265348945,
+      "specificity": 0.5203215255062983,
+      "false_positive_rate": 0.4796784744937017,
+      "lift": 1.501046661246647,
+      "review_rate": 0.4845104060047765,
+      "value_coverage": 0.9620014733511815,
+      "average_precision": null,
+      "roc_auc": null
+    },
+    {
+      "evaluation_run_id": "f7ad87bd-029f-4ed0-8725-bfa5ab7844fb",
+      "evaluation_dataset_id": "dedae8bc-05ba-5c94-8d23-50faa2923902",
+      "family": "strategy",
+      "metric_key": "B_review_only",
+      "prediction_fingerprint": "3c35aa33bc84fd101aac27ef437552b43569d8e547f9825b80e436d520936639",
+      "tp": 188,
+      "fp": 459,
+      "tn": 28279,
+      "fn": 384,
+      "precision": 0.29057187017001546,
+      "recall": 0.32867132867132864,
+      "f1": 0.3084495488105004,
+      "specificity": 0.9840281160832347,
+      "false_positive_rate": 0.01597188391676526,
+      "lift": 14.889268382313205,
+      "review_rate": 0.02207437734561583,
+      "value_coverage": 0.8218979886609902,
+      "average_precision": null,
+      "roc_auc": null
+    },
+    {
+      "evaluation_run_id": "f7ad87bd-029f-4ed0-8725-bfa5ab7844fb",
+      "evaluation_dataset_id": "dedae8bc-05ba-5c94-8d23-50faa2923902",
+      "family": "strategy",
+      "metric_key": "C_score_ge_25",
+      "prediction_fingerprint": "3c35aa33bc84fd101aac27ef437552b43569d8e547f9825b80e436d520936639",
+      "tp": 188,
+      "fp": 459,
+      "tn": 28279,
+      "fn": 384,
+      "precision": 0.29057187017001546,
+      "recall": 0.32867132867132864,
+      "f1": 0.3084495488105004,
+      "specificity": 0.9840281160832347,
+      "false_positive_rate": 0.01597188391676526,
+      "lift": 14.889268382313205,
+      "review_rate": 0.02207437734561583,
+      "value_coverage": 0.8218979886609902,
+      "average_precision": null,
+      "roc_auc": null
+    },
+    {
+      "evaluation_run_id": "f7ad87bd-029f-4ed0-8725-bfa5ab7844fb",
+      "evaluation_dataset_id": "dedae8bc-05ba-5c94-8d23-50faa2923902",
+      "family": "strategy",
+      "metric_key": "D_score_ge_40",
+      "prediction_fingerprint": "3c35aa33bc84fd101aac27ef437552b43569d8e547f9825b80e436d520936639",
+      "tp": 181,
+      "fp": 271,
+      "tn": 28467,
+      "fn": 391,
+      "precision": 0.4004424778761062,
+      "recall": 0.31643356643356646,
+      "f1": 0.353515625,
+      "specificity": 0.9905699770338924,
+      "false_positive_rate": 0.009430022966107593,
+      "lift": 20.519176619840337,
+      "review_rate": 0.015421357898328216,
+      "value_coverage": 0.8028164709288079,
+      "average_precision": null,
+      "roc_auc": null
+    }
+  ],
+  "prediction_fingerprint": "3c35aa33bc84fd101aac27ef437552b43569d8e547f9825b80e436d520936639",
+  "reporting_role_exists": true,
+  "reporting_role_checks": {
+    "reads_approved_views": true,
+    "writes_reporting_views": false,
+    "reads_raw_labels": false
+  },
+  "queries": {
+    "bi_dataset": {
+      "rows": 3,
+      "seconds": 0.0017
+    },
+    "bi_type": {
+      "rows": 5,
+      "seconds": 0.4455
+    },
+    "bi_hour": {
+      "rows": 58,
+      "seconds": 0.3606
+    },
+    "bi_transaction_identity": {
+      "rows": 138027,
+      "seconds": 0.6129
+    },
+    "bi_scope": {
+      "rows": 2,
+      "seconds": 0.0111
+    },
+    "bi_control": {
+      "rows": 5,
+      "seconds": 0.0056
+    },
+    "bi_risk_category": {
+      "rows": 6,
+      "seconds": 0.0018
+    },
+    "bi_investigation_status": {
+      "rows": 5,
+      "seconds": 0.0014
+    },
+    "bi_transactions": {
+      "rows": 138027,
+      "seconds": 1.0545
+    },
+    "bi_audit_exceptions": {
+      "rows": 82256,
+      "seconds": 3.6928
+    },
+    "bi_risk_scores": {
+      "rows": 138027,
+      "seconds": 5.9592
+    },
+    "bi_control_execution": {
+      "rows": 10,
+      "seconds": 0.0057
+    },
+    "bi_investigations": {
+      "rows": 0,
+      "seconds": 0.0058
+    },
+    "bi_investigation_events": {
+      "rows": 0,
+      "seconds": 0.0036
+    },
+    "bi_evaluation": {
+      "rows": 5,
+      "seconds": 0.0033
+    }
+  },
+  "query_timing_method": "Client elapsed fetch of entire view"
+}

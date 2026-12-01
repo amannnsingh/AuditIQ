@@ -1,0 +1,16 @@
+table DimTransaction
+
+	column transaction_key
+		dataType: string
+		sourceColumn: transaction_key
+		summarizeBy: none
+
+	partition DimTransaction = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PgServer, PgDatabase, [CreateNavigationProperties=false]),
+			    Approved = Source{[Schema="public", Item="bi_transaction_identity"]}[Data],
+			    Typed = Table.TransformColumnTypes(Approved, {{"transaction_key", type text}}, "en-US")
+			in
+			    Typed

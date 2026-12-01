@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "7ef3183c3334b0d61b1b",
+  "position": {
+    "x": 1056,
+    "y": 168,
+    "width": 250,
+    "height": 86,
+    "z": 11000,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDataset"
+                    }
+                  },
+                  "Property": "Diagnostic-Only Transactions"
+                }
+              },
+              "queryRef": "DimDataset.Diagnostic-Only Transactions",
+              "nativeQueryRef": "Diagnostic-Only Transactions"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

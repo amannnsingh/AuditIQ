@@ -1,0 +1,170 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "c22e2f5d96d3c4878d5c",
+  "position": {
+    "x": 24,
+    "y": 762,
+    "width": 1552,
+    "height": 112,
+    "z": 16000,
+    "tabOrder": 16000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInvestigations"
+                    }
+                  },
+                  "Property": "case_id"
+                }
+              },
+              "queryRef": "FactInvestigations.case_id",
+              "nativeQueryRef": "case_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInvestigations"
+                    }
+                  },
+                  "Property": "investigation_status"
+                }
+              },
+              "queryRef": "FactInvestigations.investigation_status",
+              "nativeQueryRef": "investigation_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInvestigations"
+                    }
+                  },
+                  "Property": "priority"
+                }
+              },
+              "queryRef": "FactInvestigations.priority",
+              "nativeQueryRef": "priority"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInvestigationEvents"
+                    }
+                  },
+                  "Property": "event_type"
+                }
+              },
+              "queryRef": "FactInvestigationEvents.event_type",
+              "nativeQueryRef": "event_type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInvestigationEvents"
+                    }
+                  },
+                  "Property": "event_utc"
+                }
+              },
+              "queryRef": "FactInvestigationEvents.event_utc",
+              "nativeQueryRef": "event_utc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInvestigationEvents"
+                    }
+                  },
+                  "Property": "note"
+                }
+              },
+              "queryRef": "FactInvestigationEvents.note",
+              "nativeQueryRef": "note"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Investigation status and event history'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "values": [
+        {
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "FactInvestigations.investigation_status"
+          },
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDataset"
+                        }
+                      },
+                      "Property": "Case Status Color"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,682 @@
+[
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "audit_run_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "dataset_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "transaction_key",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "source_row_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "simulation_hour",
+    "data_type": "integer"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "transaction_type",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "amount",
+    "data_type": "numeric"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "currency",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "sender_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "receiver_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "sender_opening_balance",
+    "data_type": "numeric"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "sender_closing_balance",
+    "data_type": "numeric"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "receiver_opening_balance",
+    "data_type": "numeric"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "receiver_closing_balance",
+    "data_type": "numeric"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "rule_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "control_key",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "finding_key",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "classification",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "observed_value",
+    "data_type": "numeric"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "expected_value",
+    "data_type": "numeric"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "threshold",
+    "data_type": "numeric"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "explanation",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "balance_leg",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "signed_residual",
+    "data_type": "numeric"
+  },
+  {
+    "table_name": "bi_audit_exceptions",
+    "column_name": "structured_evidence",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_control",
+    "column_name": "control_key",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_control",
+    "column_name": "rule_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_control",
+    "column_name": "rule_name",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_control",
+    "column_name": "version",
+    "data_type": "integer"
+  },
+  {
+    "table_name": "bi_control_execution",
+    "column_name": "audit_run_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_control_execution",
+    "column_name": "control_key",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_control_execution",
+    "column_name": "execution_status",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_control_execution",
+    "column_name": "eligible",
+    "data_type": "bigint"
+  },
+  {
+    "table_name": "bi_control_execution",
+    "column_name": "evaluated",
+    "data_type": "bigint"
+  },
+  {
+    "table_name": "bi_control_execution",
+    "column_name": "flagged",
+    "data_type": "bigint"
+  },
+  {
+    "table_name": "bi_control_execution",
+    "column_name": "not_applicable",
+    "data_type": "bigint"
+  },
+  {
+    "table_name": "bi_control_execution",
+    "column_name": "exception_count",
+    "data_type": "bigint"
+  },
+  {
+    "table_name": "bi_control_execution",
+    "column_name": "duration_seconds",
+    "data_type": "double precision"
+  },
+  {
+    "table_name": "bi_control_execution",
+    "column_name": "reason",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_dataset",
+    "column_name": "dataset_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_dataset",
+    "column_name": "dataset",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_dataset",
+    "column_name": "source_filename",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_dataset",
+    "column_name": "detail_available",
+    "data_type": "boolean"
+  },
+  {
+    "table_name": "bi_dataset",
+    "column_name": "loaded_rows",
+    "data_type": "bigint"
+  },
+  {
+    "table_name": "bi_evaluation",
+    "column_name": "evaluation_run_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_evaluation",
+    "column_name": "evaluation_dataset_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_evaluation",
+    "column_name": "family",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_evaluation",
+    "column_name": "metric_key",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_evaluation",
+    "column_name": "prediction_fingerprint",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_evaluation",
+    "column_name": "tp",
+    "data_type": "bigint"
+  },
+  {
+    "table_name": "bi_evaluation",
+    "column_name": "fp",
+    "data_type": "bigint"
+  },
+  {
+    "table_name": "bi_evaluation",
+    "column_name": "tn",
+    "data_type": "bigint"
+  },
+  {
+    "table_name": "bi_evaluation",
+    "column_name": "fn",
+    "data_type": "bigint"
+  },
+  {
+    "table_name": "bi_evaluation",
+    "column_name": "precision",
+    "data_type": "double precision"
+  },
+  {
+    "table_name": "bi_evaluation",
+    "column_name": "recall",
+    "data_type": "double precision"
+  },
+  {
+    "table_name": "bi_evaluation",
+    "column_name": "f1",
+    "data_type": "double precision"
+  },
+  {
+    "table_name": "bi_evaluation",
+    "column_name": "specificity",
+    "data_type": "double precision"
+  },
+  {
+    "table_name": "bi_evaluation",
+    "column_name": "false_positive_rate",
+    "data_type": "double precision"
+  },
+  {
+    "table_name": "bi_evaluation",
+    "column_name": "lift",
+    "data_type": "double precision"
+  },
+  {
+    "table_name": "bi_evaluation",
+    "column_name": "review_rate",
+    "data_type": "double precision"
+  },
+  {
+    "table_name": "bi_evaluation",
+    "column_name": "value_coverage",
+    "data_type": "double precision"
+  },
+  {
+    "table_name": "bi_evaluation",
+    "column_name": "average_precision",
+    "data_type": "double precision"
+  },
+  {
+    "table_name": "bi_evaluation",
+    "column_name": "roc_auc",
+    "data_type": "double precision"
+  },
+  {
+    "table_name": "bi_hour",
+    "column_name": "simulation_hour",
+    "data_type": "integer"
+  },
+  {
+    "table_name": "bi_investigation_events",
+    "column_name": "event_id",
+    "data_type": "bigint"
+  },
+  {
+    "table_name": "bi_investigation_events",
+    "column_name": "case_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_investigation_events",
+    "column_name": "event_type",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_investigation_events",
+    "column_name": "reviewer",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_investigation_events",
+    "column_name": "note",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_investigation_events",
+    "column_name": "event_utc",
+    "data_type": "timestamp without time zone"
+  },
+  {
+    "table_name": "bi_investigation_status",
+    "column_name": "investigation_status",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_investigation_status",
+    "column_name": "status_order",
+    "data_type": "integer"
+  },
+  {
+    "table_name": "bi_investigations",
+    "column_name": "case_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_investigations",
+    "column_name": "scope_key",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_investigations",
+    "column_name": "transaction_key",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_investigations",
+    "column_name": "investigation_status",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_investigations",
+    "column_name": "priority",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_investigations",
+    "column_name": "reviewer",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_investigations",
+    "column_name": "created_utc",
+    "data_type": "timestamp without time zone"
+  },
+  {
+    "table_name": "bi_investigations",
+    "column_name": "updated_utc",
+    "data_type": "timestamp without time zone"
+  },
+  {
+    "table_name": "bi_investigations",
+    "column_name": "resolution",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_investigations",
+    "column_name": "resolution_hours",
+    "data_type": "double precision"
+  },
+  {
+    "table_name": "bi_risk_category",
+    "column_name": "category",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_risk_category",
+    "column_name": "risk_category",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_risk_category",
+    "column_name": "category_order",
+    "data_type": "integer"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "scope_key",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "audit_run_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "dataset_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "transaction_key",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "source_row_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "simulation_hour",
+    "data_type": "integer"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "transaction_type",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "amount",
+    "data_type": "numeric"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "currency",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "sender_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "receiver_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "sender_opening_balance",
+    "data_type": "numeric"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "sender_closing_balance",
+    "data_type": "numeric"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "receiver_opening_balance",
+    "data_type": "numeric"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "receiver_closing_balance",
+    "data_type": "numeric"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "final_score",
+    "data_type": "integer"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "raw_score",
+    "data_type": "integer"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "category",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "review_trigger",
+    "data_type": "boolean"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "diagnostic_only",
+    "data_type": "boolean"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "triggered_count",
+    "data_type": "integer"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "triggered_controls",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "investigation_status",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "contributions",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "amount_cap_adjustment",
+    "data_type": "integer"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "overall_cap_adjustment",
+    "data_type": "integer"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "risk_explanation",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_risk_scores",
+    "column_name": "evaluated_control_count",
+    "data_type": "integer"
+  },
+  {
+    "table_name": "bi_scope",
+    "column_name": "dataset_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_scope",
+    "column_name": "audit_run_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_scope",
+    "column_name": "scoring_run_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_scope",
+    "column_name": "scope_key",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_scope",
+    "column_name": "run_selection",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_scope",
+    "column_name": "calibration_profile_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_scope",
+    "column_name": "scoring_version",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_scope",
+    "column_name": "audit_started_utc",
+    "data_type": "timestamp without time zone"
+  },
+  {
+    "table_name": "bi_transaction_identity",
+    "column_name": "transaction_key",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_transactions",
+    "column_name": "dataset_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_transactions",
+    "column_name": "transaction_key",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_transactions",
+    "column_name": "source_row_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_transactions",
+    "column_name": "simulation_hour",
+    "data_type": "integer"
+  },
+  {
+    "table_name": "bi_transactions",
+    "column_name": "transaction_type",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_transactions",
+    "column_name": "amount",
+    "data_type": "numeric"
+  },
+  {
+    "table_name": "bi_transactions",
+    "column_name": "currency",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_transactions",
+    "column_name": "sender_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_transactions",
+    "column_name": "receiver_id",
+    "data_type": "text"
+  },
+  {
+    "table_name": "bi_transactions",
+    "column_name": "sender_opening_balance",
+    "data_type": "numeric"
+  },
+  {
+    "table_name": "bi_transactions",
+    "column_name": "sender_closing_balance",
+    "data_type": "numeric"
+  },
+  {
+    "table_name": "bi_transactions",
+    "column_name": "receiver_opening_balance",
+    "data_type": "numeric"
+  },
+  {
+    "table_name": "bi_transactions",
+    "column_name": "receiver_closing_balance",
+    "data_type": "numeric"
+  },
+  {
+    "table_name": "bi_type",
+    "column_name": "transaction_type",
+    "data_type": "text"
+  }
+]

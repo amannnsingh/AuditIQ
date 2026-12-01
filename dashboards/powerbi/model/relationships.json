@@ -1,0 +1,107 @@
+[
+  {
+    "many": "DimRunScope.dataset_id",
+    "one": "DimDataset.dataset_id",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactTransactions.dataset_id",
+    "one": "DimDataset.dataset_id",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactAuditExceptions.dataset_id",
+    "one": "DimDataset.dataset_id",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactRiskScores.scope_key",
+    "one": "DimRunScope.scope_key",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactInvestigations.scope_key",
+    "one": "DimRunScope.scope_key",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactInvestigationEvents.case_id",
+    "one": "FactInvestigations.case_id",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactRiskScores.category",
+    "one": "DimRiskCategory.category",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactRiskScores.investigation_status",
+    "one": "DimInvestigationStatus.investigation_status",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactInvestigations.investigation_status",
+    "one": "DimInvestigationStatus.investigation_status",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactAuditExceptions.control_key",
+    "one": "DimControl.control_key",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactControlExecution.control_key",
+    "one": "DimControl.control_key",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactTransactions.simulation_hour",
+    "one": "DimSimulationHour.simulation_hour",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactTransactions.transaction_type",
+    "one": "DimTransactionType.transaction_type",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactTransactions.transaction_key",
+    "one": "DimTransaction.transaction_key",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactAuditExceptions.simulation_hour",
+    "one": "DimSimulationHour.simulation_hour",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactAuditExceptions.transaction_type",
+    "one": "DimTransactionType.transaction_type",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactAuditExceptions.transaction_key",
+    "one": "DimTransaction.transaction_key",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactRiskScores.simulation_hour",
+    "one": "DimSimulationHour.simulation_hour",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactRiskScores.transaction_type",
+    "one": "DimTransactionType.transaction_type",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactRiskScores.transaction_key",
+    "one": "DimTransaction.transaction_key",
+    "filter": "one-to-many"
+  },
+  {
+    "many": "FactInvestigations.transaction_key",
+    "one": "DimTransaction.transaction_key",
+    "filter": "one-to-many"
+  }
+]

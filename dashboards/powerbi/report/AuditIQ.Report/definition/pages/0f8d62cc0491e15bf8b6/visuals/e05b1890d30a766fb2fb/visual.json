@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "e05b1890d30a766fb2fb",
+  "position": {
+    "x": 1129,
+    "y": 168,
+    "width": 213,
+    "height": 86,
+    "z": 12000,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDataset"
+                    }
+                  },
+                  "Property": "Weighted Review Triggers"
+                }
+              },
+              "queryRef": "DimDataset.Weighted Review Triggers",
+              "nativeQueryRef": "Weighted Review Triggers"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

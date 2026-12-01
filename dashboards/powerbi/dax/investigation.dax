@@ -1,0 +1,41 @@
+// Evidence In Selected Audit
+Evidence In Selected Audit =
+VAR Run = [Selected Audit]
+RETURN IF(NOT ISBLANK(Run) && SELECTEDVALUE(FactAuditExceptions[audit_run_id]) = Run, 1)
+
+// Score Row In Selected Scope
+Score Row In Selected Scope =
+VAR Run = [Selected Score Run]
+RETURN IF(NOT ISBLANK(Run) && COUNTROWS(FactRiskScores) > 0, 1)
+
+// Total Investigations
+Total Investigations =
+IF(NOT ISBLANK([Selected Score Run]), COALESCE(COUNTROWS(FactInvestigations), 0))
+
+// New Investigations
+New Investigations =
+CALCULATE([Total Investigations], FactInvestigations[investigation_status] = "New")
+
+// Under Review Investigations
+Under Review Investigations =
+CALCULATE([Total Investigations], FactInvestigations[investigation_status] = "Under review")
+
+// Escalated Investigations
+Escalated Investigations =
+CALCULATE([Total Investigations], FactInvestigations[investigation_status] = "Escalated")
+
+// Resolved Investigations
+Resolved Investigations =
+CALCULATE([Total Investigations], FactInvestigations[investigation_status] = "Resolved")
+
+// Open Investigations
+Open Investigations =
+IF(NOT ISBLANK([Total Investigations]), [Total Investigations] - [Resolved Investigations])
+
+// Resolution Rate
+Resolution Rate =
+DIVIDE([Resolved Investigations], [Total Investigations])
+
+// Average Resolution Time (Hours)
+Average Resolution Time (Hours) =
+IF(NOT ISBLANK([Selected Score Run]), AVERAGE(FactInvestigations[resolution_hours]))

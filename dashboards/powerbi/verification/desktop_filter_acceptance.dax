@@ -1,0 +1,21 @@
+EVALUATE
+VAR FilterHoldout = TREATAS({"Holdout"}, DimDataset[dataset])
+VAR FilterDevelopment = TREATAS({"Development"}, DimDataset[dataset])
+VAR FilterTransfer = TREATAS({"TRANSFER"}, DimTransactionType[transaction_type])
+VAR FilterHour94 = TREATAS({94}, DimSimulationHour[simulation_hour])
+VAR FilterHighRisk = TREATAS({"high"}, DimRiskCategory[category])
+VAR FilterSender = TOPN(1, CALCULATETABLE(VALUES(FactRiskScores[sender_id]), FilterHoldout), FactRiskScores[sender_id])
+VAR FilterDevelopmentRun = TREATAS({"4f368d48-f847-4cd2-a9a7-a828b27f1e25"}, DimRunScope[scoring_run_id])
+RETURN
+UNION(
+    CALCULATETABLE(ROW("Context","Holdout","Rows",[Total Transactions],"Reviews",[Weighted Review Triggers],"Frozen workload",[Review Workload],"Frozen precision",FORMAT([Precision],"0.00%"),"Frozen recall",FORMAT([Recall],"0.00%")),FilterHoldout),
+    CALCULATETABLE(ROW("Context","Development","Rows",[Total Transactions],"Reviews",[Weighted Review Triggers],"Frozen workload",[Review Workload],"Frozen precision",FORMAT([Precision],"0.00%"),"Frozen recall",FORMAT([Recall],"0.00%")),FilterDevelopment),
+    CALCULATETABLE(ROW("Context","Transfer","Rows",[Total Transactions],"Reviews",[Weighted Review Triggers],"Frozen workload",[Review Workload],"Frozen precision",FORMAT([Precision],"0.00%"),"Frozen recall",FORMAT([Recall],"0.00%")),FilterHoldout,FilterTransfer),
+    CALCULATETABLE(ROW("Context","Hour 94","Rows",[Total Transactions],"Reviews",[Weighted Review Triggers],"Frozen workload",[Review Workload],"Frozen precision",FORMAT([Precision],"0.00%"),"Frozen recall",FORMAT([Recall],"0.00%")),FilterHoldout,FilterHour94),
+    CALCULATETABLE(ROW("Context","Transfer + hour 94","Rows",[Total Transactions],"Reviews",[Weighted Review Triggers],"Frozen workload",[Review Workload],"Frozen precision",FORMAT([Precision],"0.00%"),"Frozen recall",FORMAT([Recall],"0.00%")),FilterHoldout,FilterTransfer,FilterHour94),
+    CALCULATETABLE(ROW("Context","High risk","Rows",[Total Transactions],"Reviews",[Weighted Review Triggers],"Frozen workload",[Review Workload],"Frozen precision",FORMAT([Precision],"0.00%"),"Frozen recall",FORMAT([Recall],"0.00%")),FilterHoldout,FilterHighRisk),
+    CALCULATETABLE(ROW("Context","Single sender","Rows",[Total Transactions],"Reviews",[Weighted Review Triggers],"Frozen workload",[Review Workload],"Frozen precision",FORMAT([Precision],"0.00%"),"Frozen recall",FORMAT([Recall],"0.00%")),FilterHoldout,FilterSender),
+    CALCULATETABLE(ROW("Context","Incompatible run","Rows",[Total Transactions],"Reviews",[Weighted Review Triggers],"Frozen workload",[Review Workload],"Frozen precision",FORMAT([Precision],"0.00%"),"Frozen recall",FORMAT([Recall],"0.00%")),FilterHoldout,FilterDevelopmentRun),
+    CALCULATETABLE(ROW("Context","Empty hour","Rows",[Total Transactions],"Reviews",[Weighted Review Triggers],"Frozen workload",[Review Workload],"Frozen precision",FORMAT([Precision],"0.00%"),"Frozen recall",FORMAT([Recall],"0.00%")),FilterHoldout,TREATAS({1},DimSimulationHour[simulation_hour])),
+    CALCULATETABLE(ROW("Context","Strategy A","Rows",[Total Transactions],"Reviews",[Weighted Review Triggers],"Frozen workload",[Review Workload],"Frozen precision",FORMAT([Precision],"0.00%"),"Frozen recall",FORMAT([Recall],"0.00%")),FilterHoldout,TREATAS({"A_all_findings"},DimEvaluationStrategy[strategy_key]))
+)

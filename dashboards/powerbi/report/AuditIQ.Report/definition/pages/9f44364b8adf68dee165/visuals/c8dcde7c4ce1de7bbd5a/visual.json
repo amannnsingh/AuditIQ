@@ -1,0 +1,308 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "c8dcde7c4ce1de7bbd5a",
+  "position": {
+    "x": 24,
+    "y": 442,
+    "width": 1552,
+    "height": 146,
+    "z": 14000,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimTransaction"
+                    }
+                  },
+                  "Property": "transaction_key"
+                }
+              },
+              "queryRef": "DimTransaction.transaction_key",
+              "nativeQueryRef": "transaction_key"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRiskScores"
+                    }
+                  },
+                  "Property": "sender_opening_balance"
+                }
+              },
+              "queryRef": "FactRiskScores.sender_opening_balance",
+              "nativeQueryRef": "sender_opening_balance"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRiskScores"
+                    }
+                  },
+                  "Property": "sender_closing_balance"
+                }
+              },
+              "queryRef": "FactRiskScores.sender_closing_balance",
+              "nativeQueryRef": "sender_closing_balance"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRiskScores"
+                    }
+                  },
+                  "Property": "receiver_opening_balance"
+                }
+              },
+              "queryRef": "FactRiskScores.receiver_opening_balance",
+              "nativeQueryRef": "receiver_opening_balance"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRiskScores"
+                    }
+                  },
+                  "Property": "receiver_closing_balance"
+                }
+              },
+              "queryRef": "FactRiskScores.receiver_closing_balance",
+              "nativeQueryRef": "receiver_closing_balance"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRiskScores"
+                    }
+                  },
+                  "Property": "raw_score"
+                }
+              },
+              "queryRef": "FactRiskScores.raw_score",
+              "nativeQueryRef": "raw_score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRiskScores"
+                    }
+                  },
+                  "Property": "final_score"
+                }
+              },
+              "queryRef": "FactRiskScores.final_score",
+              "nativeQueryRef": "final_score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRiskScores"
+                    }
+                  },
+                  "Property": "contributions"
+                }
+              },
+              "queryRef": "FactRiskScores.contributions",
+              "nativeQueryRef": "contributions"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRiskScores"
+                    }
+                  },
+                  "Property": "amount_cap_adjustment"
+                }
+              },
+              "queryRef": "FactRiskScores.amount_cap_adjustment",
+              "nativeQueryRef": "amount_cap_adjustment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRiskScores"
+                    }
+                  },
+                  "Property": "overall_cap_adjustment"
+                }
+              },
+              "queryRef": "FactRiskScores.overall_cap_adjustment",
+              "nativeQueryRef": "overall_cap_adjustment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRiskScores"
+                    }
+                  },
+                  "Property": "risk_explanation"
+                }
+              },
+              "queryRef": "FactRiskScores.risk_explanation",
+              "nativeQueryRef": "risk_explanation"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Recorded balances and score evidence'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "values": [
+        {
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "FactRiskScores.final_score"
+          },
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDataset"
+                        }
+                      },
+                      "Property": "Risk Cell Color"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDataset"
+                        }
+                      },
+                      "Property": "Risk Cell Text Color"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e35c23b37fe5bdeade92",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDataset"
+              }
+            },
+            "Property": "Score Row In Selected Scope"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "s",
+              "Entity": "DimDataset",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 0,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "s"
+                        }
+                      },
+                      "Property": "Score Row In Selected Scope"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

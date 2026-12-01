@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "02d743354fec0f7d6dc6",
+  "position": {
+    "x": 416,
+    "y": 770,
+    "width": 398,
+    "height": 104,
+    "z": 26000,
+    "tabOrder": 26000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEvaluationStrategy"
+                    }
+                  },
+                  "Property": "strategy"
+                }
+              },
+              "queryRef": "DimEvaluationStrategy.strategy",
+              "nativeQueryRef": "strategy"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDataset"
+                    }
+                  },
+                  "Property": "Evaluation Review Rate"
+                }
+              },
+              "queryRef": "DimDataset.Evaluation Review Rate",
+              "nativeQueryRef": "Evaluation Review Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDataset"
+                    }
+                  },
+                  "Property": "Fraud-Labelled Transaction Value Coverage"
+                }
+              },
+              "queryRef": "DimDataset.Fraud-Labelled Transaction Value Coverage",
+              "nativeQueryRef": "Fraud-Labelled Transaction Value Coverage"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Review rate and simulator-positive coverage'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

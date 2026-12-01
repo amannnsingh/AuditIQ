@@ -1,0 +1,412 @@
+table DimDataset
+
+	column dataset_id
+		dataType: string
+		sourceColumn: dataset_id
+		summarizeBy: none
+
+	column dataset
+		dataType: string
+		sourceColumn: dataset
+		summarizeBy: none
+
+	column source_filename
+		dataType: string
+		sourceColumn: source_filename
+		summarizeBy: none
+
+	column detail_available
+		dataType: boolean
+		sourceColumn: detail_available
+		summarizeBy: none
+
+	column loaded_rows
+		dataType: int64
+		sourceColumn: loaded_rows
+		summarizeBy: none
+
+	measure 'Total Transactions' =
+			COUNTROWS(FactTransactions)
+		formatString: #,0
+		displayFolder: Financial
+
+	measure 'Total Transaction Value' =
+			SUM(FactTransactions[amount])
+		formatString: #,0.00
+		displayFolder: Financial
+
+	measure 'Average Transaction Amount' =
+			AVERAGE(FactTransactions[amount])
+		formatString: #,0.00
+		displayFolder: Financial
+
+	measure 'Median Transaction Amount' =
+			MEDIAN(FactTransactions[amount])
+		formatString: #,0.00
+		displayFolder: Financial
+
+	measure 'Maximum Transaction Amount' =
+			MAX(FactTransactions[amount])
+		formatString: #,0.00
+		displayFolder: Financial
+
+	measure 'Unique Senders' =
+			DISTINCTCOUNT(FactTransactions[sender_id])
+		formatString: #,0
+		displayFolder: Financial
+
+	measure 'Unique Receivers' =
+			DISTINCTCOUNT(FactTransactions[receiver_id])
+		formatString: #,0
+		displayFolder: Financial
+
+	measure 'Transaction Count by Type' =
+			[Total Transactions]
+		formatString: #,0
+		displayFolder: Financial
+
+	measure 'Transaction Value by Type' =
+			[Total Transaction Value]
+		formatString: #,0.00
+		displayFolder: Financial
+
+	measure 'Hour-over-Hour Transaction Change' =
+			VAR Hour = SELECTEDVALUE(DimSimulationHour[simulation_hour])
+			VAR Previous = CALCULATE([Total Transactions], REMOVEFILTERS(DimSimulationHour), DimSimulationHour[simulation_hour] = Hour - 1)
+			RETURN IF(NOT ISBLANK(Hour) && NOT ISBLANK(Previous), DIVIDE([Total Transactions] - Previous, Previous))
+		formatString: 0.00%
+		displayFolder: Financial
+
+	measure 'Cumulative Transaction Value' =
+			VAR Hour = MAX(DimSimulationHour[simulation_hour])
+			RETURN CALCULATE([Total Transaction Value], FILTER(ALLSELECTED(DimSimulationHour[simulation_hour]), DimSimulationHour[simulation_hour] <= Hour))
+		formatString: #,0.00
+		displayFolder: Financial
+
+	measure 'Top 10 Sender Value' =
+			VAR Account = SELECTEDVALUE(FactTransactions[sender_id])
+			VAR Ranking = TOPN(10, ADDCOLUMNS(ALLSELECTED(FactTransactions[sender_id]), "@Value", [Total Transaction Value]), [@Value], DESC, FactTransactions[sender_id], ASC)
+			RETURN IF(NOT ISBLANK(Account) && CONTAINS(Ranking, FactTransactions[sender_id], Account), [Total Transaction Value])
+		formatString: #,0.00
+		displayFolder: Financial
+
+	measure 'Top 10 Receiver Value' =
+			VAR Account = SELECTEDVALUE(FactTransactions[receiver_id])
+			VAR Ranking = TOPN(10, ADDCOLUMNS(ALLSELECTED(FactTransactions[receiver_id]), "@Value", [Total Transaction Value]), [@Value], DESC, FactTransactions[receiver_id], ASC)
+			RETURN IF(NOT ISBLANK(Account) && CONTAINS(Ranking, FactTransactions[receiver_id], Account), [Total Transaction Value])
+		formatString: #,0.00
+		displayFolder: Financial
+
+	measure 'Selected Audit' =
+			IF(HASONEVALUE(DimDataset[dataset_id]), SELECTEDVALUE(DimRunScope[audit_run_id]))
+		displayFolder: Scope
+
+	measure 'Selected Score Run' =
+			IF(HASONEVALUE(DimDataset[dataset_id]), SELECTEDVALUE(DimRunScope[scoring_run_id]))
+		displayFolder: Scope
+
+	measure 'Scope Status' =
+			SWITCH(TRUE(), NOT HASONEVALUE(DimDataset[dataset_id]), "Select one dataset", SELECTEDVALUE(DimDataset[detail_available]) = FALSE(), "Calibration detail stays in PostgreSQL", ISBLANK([Selected Audit]), "Select a compatible audit and score pair", ISBLANK([Selected Score Run]), "Audit available · no score run", "Compatible audit and scoring run")
+		displayFolder: Scope
+
+	measure 'Total Audit Exceptions' =
+			VAR Run = [Selected Audit]
+			RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(COUNTROWS(FactAuditExceptions), TREATAS({Run}, FactAuditExceptions[audit_run_id])), 0))
+		formatString: #,0
+		displayFolder: Audit
+
+	measure 'Unique Flagged Transactions' =
+			VAR Run = [Selected Audit]
+			RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(DISTINCTCOUNT(FactAuditExceptions[transaction_key]), TREATAS({Run}, FactAuditExceptions[audit_run_id])), 0))
+		formatString: #,0
+		displayFolder: Audit
+
+	measure 'Flagged Transaction Value' =
+			VAR Run = [Selected Audit]
+			RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(SUMX(VALUES(FactAuditExceptions[transaction_key]), CALCULATE(MAX(FactAuditExceptions[amount]))), TREATAS({Run}, FactAuditExceptions[audit_run_id])), 0))
+		formatString: #,0.00
+		displayFolder: Audit
+
+	measure 'Diagnostic Finding Records' =
+			VAR Run = [Selected Audit]
+			RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(CALCULATE(COUNTROWS(FactAuditExceptions), FactAuditExceptions[classification] = "diagnostic"), TREATAS({Run}, FactAuditExceptions[audit_run_id])), 0))
+		formatString: #,0
+		displayFolder: Audit
+
+	measure 'Eligible Transactions' =
+			VAR Run = [Selected Audit]
+			RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(SUM(FactControlExecution[eligible]), TREATAS({Run}, FactControlExecution[audit_run_id])), 0))
+		formatString: #,0
+		displayFolder: Audit
+
+	measure 'Evaluated Transactions' =
+			VAR Run = [Selected Audit]
+			RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(SUM(FactControlExecution[evaluated]), TREATAS({Run}, FactControlExecution[audit_run_id])), 0))
+		formatString: #,0
+		displayFolder: Audit
+
+	measure 'Not Applicable Transactions' =
+			VAR Run = [Selected Audit]
+			RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(SUM(FactControlExecution[not_applicable]), TREATAS({Run}, FactControlExecution[audit_run_id])), 0))
+		formatString: #,0
+		displayFolder: Audit
+
+	measure 'Control Flagged Transactions' =
+			VAR Run = [Selected Audit]
+			RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(SUM(FactControlExecution[flagged]), TREATAS({Run}, FactControlExecution[audit_run_id])), 0))
+		formatString: #,0
+		displayFolder: Audit
+
+	measure 'Control Exception Records' =
+			VAR Run = [Selected Audit]
+			RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(SUM(FactControlExecution[exception_count]), TREATAS({Run}, FactControlExecution[audit_run_id])), 0))
+		formatString: #,0
+		displayFolder: Audit
+
+	measure 'Active Controls' =
+			VAR Run = [Selected Audit]
+			RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(CALCULATE(COUNTROWS(FactControlExecution), FactControlExecution[execution_status] IN {"applicable", "partial"}), TREATAS({Run}, FactControlExecution[audit_run_id])), 0))
+		formatString: #,0
+		displayFolder: Audit
+
+	measure 'Disabled Controls' =
+			VAR Run = [Selected Audit]
+			RETURN IF(NOT ISBLANK(Run), COALESCE(CALCULATE(CALCULATE(COUNTROWS(FactControlExecution), FactControlExecution[execution_status] = "disabled"), TREATAS({Run}, FactControlExecution[audit_run_id])), 0))
+		formatString: #,0
+		displayFolder: Audit
+
+	measure 'Control Execution Status' =
+			VAR Run = [Selected Audit]
+			RETURN IF(NOT ISBLANK(Run), CALCULATE(SELECTEDVALUE(FactControlExecution[execution_status]), TREATAS({Run}, FactControlExecution[audit_run_id])))
+		displayFolder: Audit
+
+	measure 'Control Exception Rate' =
+			DIVIDE([Control Flagged Transactions], [Evaluated Transactions])
+		formatString: 0.00%
+		displayFolder: Audit
+
+	measure 'Evidence In Selected Audit' =
+			VAR Run = [Selected Audit]
+			RETURN IF(NOT ISBLANK(Run) && SELECTEDVALUE(FactAuditExceptions[audit_run_id]) = Run, 1)
+		formatString: #,0
+		displayFolder: Investigation
+
+	measure 'Score Row In Selected Scope' =
+			VAR Run = [Selected Score Run]
+			RETURN IF(NOT ISBLANK(Run) && COUNTROWS(FactRiskScores) > 0, 1)
+		formatString: #,0
+		displayFolder: Investigation
+
+	measure 'Scored Transactions' =
+			IF(NOT ISBLANK([Selected Score Run]), COALESCE(COUNTROWS(FactRiskScores), 0))
+		formatString: #,0
+		displayFolder: Risk
+
+	measure 'Weighted Review Triggers' =
+			IF(NOT ISBLANK([Selected Score Run]), COALESCE(CALCULATE(COUNTROWS(FactRiskScores), FactRiskScores[review_trigger] = TRUE()), 0))
+		formatString: #,0
+		displayFolder: Risk
+
+	measure 'High-Priority Transactions' =
+			IF(NOT ISBLANK([Selected Score Run]), COALESCE(CALCULATE(COUNTROWS(FactRiskScores), FactRiskScores[category] IN {"high", "critical"}), 0))
+		formatString: #,0
+		displayFolder: Risk
+
+	measure 'Medium-Priority Transactions' =
+			IF(NOT ISBLANK([Selected Score Run]), COALESCE(CALCULATE(COUNTROWS(FactRiskScores), FactRiskScores[category] = "medium"), 0))
+		formatString: #,0
+		displayFolder: Risk
+
+	measure 'Diagnostic-Only Transactions' =
+			IF(NOT ISBLANK([Selected Score Run]), COALESCE(CALCULATE(COUNTROWS(FactRiskScores), FactRiskScores[diagnostic_only] = TRUE()), 0))
+		formatString: #,0
+		displayFolder: Risk
+
+	measure 'No Review Trigger Transactions' =
+			IF(NOT ISBLANK([Selected Score Run]), COALESCE(CALCULATE(COUNTROWS(FactRiskScores), FactRiskScores[category] = "no_review_trigger"), 0))
+		formatString: #,0
+		displayFolder: Risk
+
+	measure 'Average Risk Score' =
+			IF(NOT ISBLANK([Selected Score Run]), AVERAGE(FactRiskScores[final_score]))
+		formatString: #,0.00
+		displayFolder: Risk
+
+	measure 'Maximum Risk Score' =
+			IF(NOT ISBLANK([Selected Score Run]), MAX(FactRiskScores[final_score]))
+		formatString: #,0
+		displayFolder: Risk
+
+	measure 'High-Priority Transaction Value' =
+			IF(NOT ISBLANK([Selected Score Run]), COALESCE(CALCULATE(SUM(FactRiskScores[amount]), FactRiskScores[category] IN {"high", "critical"}), 0))
+		formatString: #,0.00
+		displayFolder: Risk
+
+	measure 'Multiple-Control Findings' =
+			IF(NOT ISBLANK([Selected Score Run]), COALESCE(CALCULATE(COUNTROWS(FactRiskScores), FactRiskScores[triggered_count] > 1), 0))
+		formatString: #,0
+		displayFolder: Risk
+
+	measure 'Review Rate' =
+			DIVIDE([Weighted Review Triggers], [Scored Transactions])
+		formatString: 0.00%
+		displayFolder: Risk
+
+	measure 'High-Priority Review Rate' =
+			DIVIDE([High-Priority Transactions], [Scored Transactions])
+		formatString: 0.00%
+		displayFolder: Risk
+
+	measure 'Total Investigations' =
+			IF(NOT ISBLANK([Selected Score Run]), COALESCE(COUNTROWS(FactInvestigations), 0))
+		formatString: #,0
+		displayFolder: Investigation
+
+	measure 'New Investigations' =
+			CALCULATE([Total Investigations], FactInvestigations[investigation_status] = "New")
+		formatString: #,0
+		displayFolder: Investigation
+
+	measure 'Under Review Investigations' =
+			CALCULATE([Total Investigations], FactInvestigations[investigation_status] = "Under review")
+		formatString: #,0
+		displayFolder: Investigation
+
+	measure 'Escalated Investigations' =
+			CALCULATE([Total Investigations], FactInvestigations[investigation_status] = "Escalated")
+		formatString: #,0
+		displayFolder: Investigation
+
+	measure 'Resolved Investigations' =
+			CALCULATE([Total Investigations], FactInvestigations[investigation_status] = "Resolved")
+		formatString: #,0
+		displayFolder: Investigation
+
+	measure 'Open Investigations' =
+			IF(NOT ISBLANK([Total Investigations]), [Total Investigations] - [Resolved Investigations])
+		formatString: #,0
+		displayFolder: Investigation
+
+	measure 'Resolution Rate' =
+			DIVIDE([Resolved Investigations], [Total Investigations])
+		formatString: 0.00%
+		displayFolder: Investigation
+
+	measure 'Average Resolution Time (Hours)' =
+			IF(NOT ISBLANK([Selected Score Run]), AVERAGE(FactInvestigations[resolution_hours]))
+		formatString: #,0.00
+		displayFolder: Investigation
+
+	measure 'True Positives' =
+			VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+			RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[tp]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+		formatString: #,0
+		displayFolder: Frozen Evaluation
+
+	measure 'False Positives' =
+			VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+			RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[fp]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+		formatString: #,0
+		displayFolder: Frozen Evaluation
+
+	measure 'True Negatives' =
+			VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+			RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[tn]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+		formatString: #,0
+		displayFolder: Frozen Evaluation
+
+	measure 'False Negatives' =
+			VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+			RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[fn]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+		formatString: #,0
+		displayFolder: Frozen Evaluation
+
+	measure 'Precision' =
+			VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+			RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[precision]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+		formatString: 0.00%
+		displayFolder: Frozen Evaluation
+
+	measure 'Recall' =
+			VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+			RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[recall]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+		formatString: 0.00%
+		displayFolder: Frozen Evaluation
+
+	measure 'F1 Score' =
+			VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+			RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[f1]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+		formatString: 0.00%
+		displayFolder: Frozen Evaluation
+
+	measure 'Specificity' =
+			VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+			RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[specificity]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+		formatString: 0.00%
+		displayFolder: Frozen Evaluation
+
+	measure 'False Positive Rate' =
+			VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+			RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[false_positive_rate]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+		formatString: 0.00%
+		displayFolder: Frozen Evaluation
+
+	measure 'Lift' =
+			VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+			RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[lift]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+		formatString: 0.00"x"
+		displayFolder: Frozen Evaluation
+
+	measure 'Evaluation Review Rate' =
+			VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+			RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[review_rate]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+		formatString: 0.00%
+		displayFolder: Frozen Evaluation
+
+	measure 'Fraud-Labelled Transaction Value Coverage' =
+			VAR Strategy = IF(ISFILTERED(DimEvaluationStrategy), SELECTEDVALUE(DimEvaluationStrategy[strategy_key]), "D_score_ge_40")
+			RETURN IF(NOT ISBLANK(Strategy), CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[value_coverage]), FactEvaluationMetrics[family] = "strategy", FactEvaluationMetrics[metric_key] = Strategy))
+		formatString: 0.00%
+		displayFolder: Frozen Evaluation
+
+	measure 'Review Workload' =
+			IF(NOT ISBLANK([True Positives]), [True Positives] + [False Positives])
+		formatString: #,0
+		displayFolder: Frozen Evaluation
+
+	measure 'Average Precision' =
+			CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[average_precision]), FactEvaluationMetrics[family] = "ranking")
+		formatString: 0.00000
+		displayFolder: Frozen Evaluation
+
+	measure 'ROC-AUC' =
+			CALCULATE(SELECTEDVALUE(FactEvaluationMetrics[roc_auc]), FactEvaluationMetrics[family] = "ranking")
+		formatString: 0.00000
+		displayFolder: Frozen Evaluation
+
+	measure 'Risk Cell Color' =
+			IF(NOT ISBLANK(SELECTEDVALUE(FactRiskScores[category])), SWITCH(SELECTEDVALUE(FactRiskScores[category]), "not_evaluated", "#DCE2E8", "no_review_trigger", "#DCE2E8", "low", "#BFD5EB", "medium", "#F2CF83", "high", "#F3AE8E", "critical", "#B95D68", "#DCE2E8"))
+		displayFolder: Report Formatting
+
+	measure 'Risk Cell Text Color' =
+			IF(NOT ISBLANK(SELECTEDVALUE(FactRiskScores[category])), IF(SELECTEDVALUE(FactRiskScores[category]) = "critical", "#150809", "#18364B"))
+		displayFolder: Report Formatting
+
+	measure 'Risk Chart Color' =
+			SWITCH(SELECTEDVALUE(FactRiskScores[category]), "not_evaluated", "#DCE2E8", "no_review_trigger", "#DCE2E8", "low", "#5485B6", "medium", "#C18A21", "high", "#C75325", "critical", "#852A38", "#DCE2E8")
+		displayFolder: Report Formatting
+
+	measure 'Case Status Color' =
+			VAR CaseStatus = IF(ISINSCOPE(FactInvestigations[investigation_status]), SELECTEDVALUE(FactInvestigations[investigation_status]), SELECTEDVALUE(FactRiskScores[investigation_status]))
+			RETURN IF(NOT ISBLANK(CaseStatus), SWITCH(CaseStatus, "No case", "#DCE2E8", "New", "#BFD5EB", "Under review", "#F2CF83", "Escalated", "#F2B1B1", "Resolved", "#BCE4D1", "#DCE2E8"))
+		displayFolder: Report Formatting
+
+	partition DimDataset = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PgServer, PgDatabase, [CreateNavigationProperties=false]),
+			    Approved = Source{[Schema="public", Item="bi_dataset"]}[Data],
+			    Typed = Table.TransformColumnTypes(Approved, {{"dataset_id", type text}, {"dataset", type text}, {"source_filename", type text}, {"detail_available", type logical}, {"loaded_rows", Int64.Type}}, "en-US")
+			in
+			    Typed

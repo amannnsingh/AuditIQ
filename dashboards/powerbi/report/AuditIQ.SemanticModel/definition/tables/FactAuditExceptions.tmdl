@@ -1,0 +1,136 @@
+table FactAuditExceptions
+
+	column audit_run_id
+		dataType: string
+		sourceColumn: audit_run_id
+		summarizeBy: none
+
+	column dataset_id
+		dataType: string
+		sourceColumn: dataset_id
+		summarizeBy: none
+
+	column transaction_key
+		dataType: string
+		sourceColumn: transaction_key
+		summarizeBy: none
+
+	column source_row_id
+		dataType: string
+		sourceColumn: source_row_id
+		summarizeBy: none
+
+	column simulation_hour
+		dataType: int64
+		sourceColumn: simulation_hour
+		summarizeBy: none
+
+	column transaction_type
+		dataType: string
+		sourceColumn: transaction_type
+		summarizeBy: none
+
+	column amount
+		dataType: decimal
+		sourceColumn: amount
+		summarizeBy: none
+
+	column currency
+		dataType: string
+		sourceColumn: currency
+		summarizeBy: none
+
+	column sender_id
+		dataType: string
+		sourceColumn: sender_id
+		summarizeBy: none
+
+	column receiver_id
+		dataType: string
+		sourceColumn: receiver_id
+		summarizeBy: none
+
+	column sender_opening_balance
+		dataType: decimal
+		sourceColumn: sender_opening_balance
+		summarizeBy: none
+
+	column sender_closing_balance
+		dataType: decimal
+		sourceColumn: sender_closing_balance
+		summarizeBy: none
+
+	column receiver_opening_balance
+		dataType: decimal
+		sourceColumn: receiver_opening_balance
+		summarizeBy: none
+
+	column receiver_closing_balance
+		dataType: decimal
+		sourceColumn: receiver_closing_balance
+		summarizeBy: none
+
+	column rule_id
+		dataType: string
+		sourceColumn: rule_id
+		summarizeBy: none
+
+	column control_key
+		dataType: string
+		sourceColumn: control_key
+		summarizeBy: none
+
+	column finding_key
+		dataType: string
+		sourceColumn: finding_key
+		summarizeBy: none
+
+	column classification
+		dataType: string
+		sourceColumn: classification
+		summarizeBy: none
+
+	column observed_value
+		dataType: decimal
+		sourceColumn: observed_value
+		summarizeBy: none
+
+	column expected_value
+		dataType: decimal
+		sourceColumn: expected_value
+		summarizeBy: none
+
+	column threshold
+		dataType: double
+		sourceColumn: threshold
+		summarizeBy: none
+
+	column explanation
+		dataType: string
+		sourceColumn: explanation
+		summarizeBy: none
+
+	column balance_leg
+		dataType: string
+		sourceColumn: balance_leg
+		summarizeBy: none
+
+	column signed_residual
+		dataType: decimal
+		sourceColumn: signed_residual
+		summarizeBy: none
+
+	column structured_evidence
+		dataType: string
+		sourceColumn: structured_evidence
+		summarizeBy: none
+
+	partition FactAuditExceptions = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PgServer, PgDatabase, [CreateNavigationProperties=false]),
+			    Approved = Source{[Schema="public", Item="bi_audit_exceptions"]}[Data],
+			    Typed = Table.TransformColumnTypes(Approved, {{"audit_run_id", type text}, {"dataset_id", type text}, {"transaction_key", type text}, {"source_row_id", type text}, {"simulation_hour", Int64.Type}, {"transaction_type", type text}, {"amount", Currency.Type}, {"currency", type text}, {"sender_id", type text}, {"receiver_id", type text}, {"sender_opening_balance", Currency.Type}, {"sender_closing_balance", Currency.Type}, {"receiver_opening_balance", Currency.Type}, {"receiver_closing_balance", Currency.Type}, {"rule_id", type text}, {"control_key", type text}, {"finding_key", type text}, {"classification", type text}, {"observed_value", Currency.Type}, {"expected_value", Currency.Type}, {"threshold", type number}, {"explanation", type text}, {"balance_leg", type text}, {"signed_residual", Currency.Type}, {"structured_evidence", type text}}, "en-US")
+			in
+			    Typed

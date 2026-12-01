@@ -1,0 +1,3 @@
+# Audit IQ contributor instructions
+
+Work in the existing project. Read PROJECT_CONTEXT.md, PHASE7_PROGRESS.md and NEXT_STEPS.md before resuming Phase 7. Preserve completed phases, frozen calibration and predictions, and original PaySim records. Use the project virtual environment, existing database connector and dedicated Audit IQ database. Never write credentials or raw simulator labels into reporting artifacts. Keep new PostgreSQL definitions migration-driven and verify dataset and run scopes independently. Report automated and Desktop verification separately. Public publication and Phase 8 require user approval.

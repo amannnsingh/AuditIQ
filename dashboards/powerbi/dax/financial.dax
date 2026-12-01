@@ -1,0 +1,58 @@
+// Total Transactions
+Total Transactions =
+COUNTROWS(FactTransactions)
+
+// Total Transaction Value
+Total Transaction Value =
+SUM(FactTransactions[amount])
+
+// Average Transaction Amount
+Average Transaction Amount =
+AVERAGE(FactTransactions[amount])
+
+// Median Transaction Amount
+Median Transaction Amount =
+MEDIAN(FactTransactions[amount])
+
+// Maximum Transaction Amount
+Maximum Transaction Amount =
+MAX(FactTransactions[amount])
+
+// Unique Senders
+Unique Senders =
+DISTINCTCOUNT(FactTransactions[sender_id])
+
+// Unique Receivers
+Unique Receivers =
+DISTINCTCOUNT(FactTransactions[receiver_id])
+
+// Transaction Count by Type
+Transaction Count by Type =
+[Total Transactions]
+
+// Transaction Value by Type
+Transaction Value by Type =
+[Total Transaction Value]
+
+// Hour-over-Hour Transaction Change
+Hour-over-Hour Transaction Change =
+VAR Hour = SELECTEDVALUE(DimSimulationHour[simulation_hour])
+VAR Previous = CALCULATE([Total Transactions], REMOVEFILTERS(DimSimulationHour), DimSimulationHour[simulation_hour] = Hour - 1)
+RETURN IF(NOT ISBLANK(Hour) && NOT ISBLANK(Previous), DIVIDE([Total Transactions] - Previous, Previous))
+
+// Cumulative Transaction Value
+Cumulative Transaction Value =
+VAR Hour = MAX(DimSimulationHour[simulation_hour])
+RETURN CALCULATE([Total Transaction Value], FILTER(ALLSELECTED(DimSimulationHour[simulation_hour]), DimSimulationHour[simulation_hour] <= Hour))
+
+// Top 10 Sender Value
+Top 10 Sender Value =
+VAR Account = SELECTEDVALUE(FactTransactions[sender_id])
+VAR Ranking = TOPN(10, ADDCOLUMNS(ALLSELECTED(FactTransactions[sender_id]), "@Value", [Total Transaction Value]), [@Value], DESC, FactTransactions[sender_id], ASC)
+RETURN IF(NOT ISBLANK(Account) && CONTAINS(Ranking, FactTransactions[sender_id], Account), [Total Transaction Value])
+
+// Top 10 Receiver Value
+Top 10 Receiver Value =
+VAR Account = SELECTEDVALUE(FactTransactions[receiver_id])
+VAR Ranking = TOPN(10, ADDCOLUMNS(ALLSELECTED(FactTransactions[receiver_id]), "@Value", [Total Transaction Value]), [@Value], DESC, FactTransactions[receiver_id], ASC)
+RETURN IF(NOT ISBLANK(Account) && CONTAINS(Ranking, FactTransactions[receiver_id], Account), [Total Transaction Value])

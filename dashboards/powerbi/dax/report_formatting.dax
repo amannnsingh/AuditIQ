@@ -1,0 +1,16 @@
+// Risk Cell Color
+Risk Cell Color =
+IF(NOT ISBLANK(SELECTEDVALUE(FactRiskScores[category])), SWITCH(SELECTEDVALUE(FactRiskScores[category]), "not_evaluated", "#DCE2E8", "no_review_trigger", "#DCE2E8", "low", "#BFD5EB", "medium", "#F2CF83", "high", "#F3AE8E", "critical", "#B95D68", "#DCE2E8"))
+
+// Risk Cell Text Color
+Risk Cell Text Color =
+IF(NOT ISBLANK(SELECTEDVALUE(FactRiskScores[category])), IF(SELECTEDVALUE(FactRiskScores[category]) = "critical", "#150809", "#18364B"))
+
+// Risk Chart Color
+Risk Chart Color =
+SWITCH(SELECTEDVALUE(FactRiskScores[category]), "not_evaluated", "#DCE2E8", "no_review_trigger", "#DCE2E8", "low", "#5485B6", "medium", "#C18A21", "high", "#C75325", "critical", "#852A38", "#DCE2E8")
+
+// Case Status Color
+Case Status Color =
+VAR CaseStatus = IF(ISINSCOPE(FactInvestigations[investigation_status]), SELECTEDVALUE(FactInvestigations[investigation_status]), SELECTEDVALUE(FactRiskScores[investigation_status]))
+RETURN IF(NOT ISBLANK(CaseStatus), SWITCH(CaseStatus, "No case", "#DCE2E8", "New", "#BFD5EB", "Under review", "#F2CF83", "Escalated", "#F2B1B1", "Resolved", "#BCE4D1", "#DCE2E8"))

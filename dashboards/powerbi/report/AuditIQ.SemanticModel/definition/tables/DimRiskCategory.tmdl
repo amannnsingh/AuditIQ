@@ -1,0 +1,27 @@
+table DimRiskCategory
+
+	column category
+		dataType: string
+		sourceColumn: category
+		summarizeBy: none
+
+	column risk_category
+		dataType: string
+		sourceColumn: risk_category
+		summarizeBy: none
+		sortByColumn: category_order
+
+	column category_order
+		dataType: int64
+		sourceColumn: category_order
+		summarizeBy: none
+
+	partition DimRiskCategory = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PgServer, PgDatabase, [CreateNavigationProperties=false]),
+			    Approved = Source{[Schema="public", Item="bi_risk_category"]}[Data],
+			    Typed = Table.TransformColumnTypes(Approved, {{"category", type text}, {"risk_category", type text}, {"category_order", Int64.Type}}, "en-US")
+			in
+			    Typed

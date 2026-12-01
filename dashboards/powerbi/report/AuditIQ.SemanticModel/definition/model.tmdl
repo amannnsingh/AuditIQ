@@ -1,0 +1,19 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+ref table DimDataset
+ref table DimTransactionType
+ref table DimSimulationHour
+ref table DimTransaction
+ref table DimRunScope
+ref table DimControl
+ref table DimRiskCategory
+ref table DimInvestigationStatus
+ref table FactTransactions
+ref table FactAuditExceptions
+ref table FactRiskScores
+ref table FactControlExecution
+ref table FactInvestigations
+ref table FactInvestigationEvents
+ref table FactEvaluationMetrics
+ref table DimEvaluationStrategy

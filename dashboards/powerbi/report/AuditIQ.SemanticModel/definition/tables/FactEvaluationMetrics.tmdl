@@ -1,0 +1,106 @@
+table FactEvaluationMetrics
+
+	column evaluation_run_id
+		dataType: string
+		sourceColumn: evaluation_run_id
+		summarizeBy: none
+
+	column evaluation_dataset_id
+		dataType: string
+		sourceColumn: evaluation_dataset_id
+		summarizeBy: none
+
+	column family
+		dataType: string
+		sourceColumn: family
+		summarizeBy: none
+
+	column metric_key
+		dataType: string
+		sourceColumn: metric_key
+		summarizeBy: none
+
+	column prediction_fingerprint
+		dataType: string
+		sourceColumn: prediction_fingerprint
+		summarizeBy: none
+
+	column tp
+		dataType: int64
+		sourceColumn: tp
+		summarizeBy: none
+
+	column fp
+		dataType: int64
+		sourceColumn: fp
+		summarizeBy: none
+
+	column tn
+		dataType: int64
+		sourceColumn: tn
+		summarizeBy: none
+
+	column fn
+		dataType: int64
+		sourceColumn: fn
+		summarizeBy: none
+
+	column precision
+		dataType: double
+		sourceColumn: precision
+		summarizeBy: none
+
+	column recall
+		dataType: double
+		sourceColumn: recall
+		summarizeBy: none
+
+	column f1
+		dataType: double
+		sourceColumn: f1
+		summarizeBy: none
+
+	column specificity
+		dataType: double
+		sourceColumn: specificity
+		summarizeBy: none
+
+	column false_positive_rate
+		dataType: double
+		sourceColumn: false_positive_rate
+		summarizeBy: none
+
+	column lift
+		dataType: double
+		sourceColumn: lift
+		summarizeBy: none
+
+	column review_rate
+		dataType: double
+		sourceColumn: review_rate
+		summarizeBy: none
+
+	column value_coverage
+		dataType: double
+		sourceColumn: value_coverage
+		summarizeBy: none
+
+	column average_precision
+		dataType: double
+		sourceColumn: average_precision
+		summarizeBy: none
+
+	column roc_auc
+		dataType: double
+		sourceColumn: roc_auc
+		summarizeBy: none
+
+	partition FactEvaluationMetrics = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PgServer, PgDatabase, [CreateNavigationProperties=false]),
+			    Approved = Source{[Schema="public", Item="bi_evaluation"]}[Data],
+			    Typed = Table.TransformColumnTypes(Approved, {{"evaluation_run_id", type text}, {"evaluation_dataset_id", type text}, {"family", type text}, {"metric_key", type text}, {"prediction_fingerprint", type text}, {"tp", Int64.Type}, {"fp", Int64.Type}, {"tn", Int64.Type}, {"fn", Int64.Type}, {"precision", type number}, {"recall", type number}, {"f1", type number}, {"specificity", type number}, {"false_positive_rate", type number}, {"lift", type number}, {"review_rate", type number}, {"value_coverage", type number}, {"average_precision", type number}, {"roc_auc", type number}}, "en-US")
+			in
+			    Typed

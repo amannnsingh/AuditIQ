@@ -1,0 +1,17 @@
+{
+  "name": "Audit IQ",
+  "dataColors": [
+    "#16836B",
+    "#5485B6",
+    "#18364B",
+    "#D6A34B",
+    "#C45A5A",
+    "#748698"
+  ],
+  "background": "#F5F7FA",
+  "foreground": "#18364B",
+  "tableAccent": "#16836B",
+  "good": "#16836B",
+  "neutral": "#D6A34B",
+  "bad": "#C45A5A"
+}

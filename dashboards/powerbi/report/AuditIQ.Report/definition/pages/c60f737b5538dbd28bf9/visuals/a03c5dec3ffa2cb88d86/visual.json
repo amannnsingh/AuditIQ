@@ -1,0 +1,178 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "a03c5dec3ffa2cb88d86",
+  "position": {
+    "x": 24,
+    "y": 617,
+    "width": 790,
+    "height": 146,
+    "z": 21000,
+    "tabOrder": 21000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimControl"
+                    }
+                  },
+                  "Property": "rule_id"
+                }
+              },
+              "queryRef": "DimControl.rule_id",
+              "nativeQueryRef": "rule_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimControl"
+                    }
+                  },
+                  "Property": "rule_name"
+                }
+              },
+              "queryRef": "DimControl.rule_name",
+              "nativeQueryRef": "rule_name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDataset"
+                    }
+                  },
+                  "Property": "Control Execution Status"
+                }
+              },
+              "queryRef": "DimDataset.Control Execution Status",
+              "nativeQueryRef": "Control Execution Status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDataset"
+                    }
+                  },
+                  "Property": "Eligible Transactions"
+                }
+              },
+              "queryRef": "DimDataset.Eligible Transactions",
+              "nativeQueryRef": "Eligible Transactions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDataset"
+                    }
+                  },
+                  "Property": "Evaluated Transactions"
+                }
+              },
+              "queryRef": "DimDataset.Evaluated Transactions",
+              "nativeQueryRef": "Evaluated Transactions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDataset"
+                    }
+                  },
+                  "Property": "Control Flagged Transactions"
+                }
+              },
+              "queryRef": "DimDataset.Control Flagged Transactions",
+              "nativeQueryRef": "Control Flagged Transactions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDataset"
+                    }
+                  },
+                  "Property": "Not Applicable Transactions"
+                }
+              },
+              "queryRef": "DimDataset.Not Applicable Transactions",
+              "nativeQueryRef": "Not Applicable Transactions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDataset"
+                    }
+                  },
+                  "Property": "Control Exception Records"
+                }
+              },
+              "queryRef": "DimDataset.Control Exception Records",
+              "nativeQueryRef": "Control Exception Records"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDataset"
+                    }
+                  },
+                  "Property": "Control Exception Rate"
+                }
+              },
+              "queryRef": "DimDataset.Control Exception Rate",
+              "nativeQueryRef": "Control Exception Rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Control execution · whole selected audit'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

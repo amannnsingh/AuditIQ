@@ -1,0 +1,74 @@
+2026-12-01 20:12:55.023 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+test_duplicate_groups_flag_all_members_and_are_deterministic (test_audit.AuditRuleTests.test_duplicate_groups_flag_all_members_and_are_deterministic) ... ok
+test_high_value_boundary_override_and_unknown_type (test_audit.AuditRuleTests.test_high_value_boundary_override_and_unknown_type) ... ok
+test_missing_features_and_labels_cannot_enter_configuration (test_audit.AuditRuleTests.test_missing_features_and_labels_cannot_enter_configuration) ... ok
+test_reconciliation_legs_tolerance_and_merchant_exclusion (test_audit.AuditRuleTests.test_reconciliation_legs_tolerance_and_merchant_exclusion) ... ok
+test_rolling_hour_bounds_aggregate_boundary_and_disabled (test_audit.AuditRuleTests.test_rolling_hour_bounds_aggregate_boundary_and_disabled) ... ok
+test_unusual_amount_zero_iqr_small_groups_and_multiplier (test_audit.AuditRuleTests.test_unusual_amount_zero_iqr_small_groups_and_multiplier) ... ok
+test_database_blocks_duplicate_exception_and_calibration_is_numeric (test_audit.PostgresAuditTests.test_database_blocks_duplicate_exception_and_calibration_is_numeric) ... ok
+test_frozen_profile_computation_is_immutable (test_audit.PostgresAuditTests.test_frozen_profile_computation_is_immutable) ... ok
+test_persist_results_labels_isolated_and_configuration_immutable (test_audit.PostgresAuditTests.test_persist_results_labels_isolated_and_configuration_immutable) ... ok
+test_rollback_removes_all_partial_findings (test_audit.PostgresAuditTests.test_rollback_removes_all_partial_findings) ... ok
+test_balance_applicability_and_inclusive_tolerance (test_eda.EDATests.test_balance_applicability_and_inclusive_tolerance) ... ok
+test_descriptive_statistics_and_linear_percentiles (test_eda.EDATests.test_descriptive_statistics_and_linear_percentiles) ... ok
+test_grouped_transaction_summary (test_eda.EDATests.test_grouped_transaction_summary) ... ok
+test_threshold_fences_inactive_groups_and_strict_exceedance (test_eda.EDATests.test_threshold_fences_inactive_groups_and_strict_exceedance) ... ok
+test_threshold_research_rejects_label_columns (test_eda.EDATests.test_threshold_research_rejects_label_columns) ... ok
+test_sql_python_summary_consistency (test_eda.PostgresEDATests.test_sql_python_summary_consistency) ... ok
+test_constraints_and_quarantined_label_fk (test_etl.PostgresTests.test_constraints_and_quarantined_label_fk) ... ok
+test_duplicate_ingestion_and_view_isolation (test_etl.PostgresTests.test_duplicate_ingestion_and_view_isolation) ... ok
+test_transaction_rollback_and_retry (test_etl.PostgresTests.test_transaction_rollback_and_retry) ... ok
+test_counts_reconcile_and_issues_are_quarantined (test_etl.ValidationTests.test_counts_reconcile_and_issues_are_quarantined) ... ok
+test_empty_account_and_negative_amount (test_etl.ValidationTests.test_empty_account_and_negative_amount) ... ok
+test_evaluation_separation_and_rejected_linkage (test_etl.ValidationTests.test_evaluation_separation_and_rejected_linkage) ... ok
+test_invalid_and_nonfinite_numeric (test_etl.ValidationTests.test_invalid_and_nonfinite_numeric) ... ok
+test_malformed_quote_is_quarantined_and_aborts (test_etl.ValidationTests.test_malformed_quote_is_quarantined_and_aborts) ... ok
+test_missing_required_column (test_etl.ValidationTests.test_missing_required_column) ... ok
+test_preserves_suspicious_valid_transactions (test_etl.ValidationTests.test_preserves_suspicious_valid_transactions) ... ok
+test_valid_minimum_input (test_etl.ValidationTests.test_valid_minimum_input) ... ok
+test_xlsx_upload_and_invalid_simulation_hour (test_etl.ValidationTests.test_xlsx_upload_and_invalid_simulation_hour) ... ok
+test_missing_required_column_is_rejected (test_paysim.HeaderTests.test_missing_required_column_is_rejected) ... ok
+test_fraud_labels_are_excluded_from_audit_input (test_paysim.WorkingDatasetTests.test_fraud_labels_are_excluded_from_audit_input) ... ok
+test_original_values_and_row_ids_are_preserved (test_paysim.WorkingDatasetTests.test_original_values_and_row_ids_are_preserved) ... ok
+test_required_dataset_columns (test_paysim.WorkingDatasetTests.test_required_dataset_columns) ... ok
+test_selection_and_export_are_reproducible (test_paysim.WorkingDatasetTests.test_selection_and_export_are_reproducible) ... ok
+test_working_dataset_uses_complete_steps (test_paysim.WorkingDatasetTests.test_working_dataset_uses_complete_steps) ... ok
+test_frozen_metrics_and_no_raw_label_columns (test_powerbi.PowerBIPostgresTests.test_frozen_metrics_and_no_raw_label_columns) ... ok
+test_reporting_role_permissions_when_provisioned (test_powerbi.PowerBIPostgresTests.test_reporting_role_permissions_when_provisioned) ... ok
+test_risk_counts_and_investigation_joins (test_powerbi.PowerBIPostgresTests.test_risk_counts_and_investigation_joins) ... ok
+test_run_isolation_control_and_exception_reconciliation (test_powerbi.PowerBIPostgresTests.test_run_isolation_control_and_exception_reconciliation) ... ok
+test_transaction_grain_and_cross_dataset_isolation (test_powerbi.PowerBIPostgresTests.test_transaction_grain_and_cross_dataset_isolation) ... ok
+test_model_relationships_and_visual_references (test_powerbi.PowerBISourceTests.test_model_relationships_and_visual_references) ... ok
+test_immutable_scores_and_atomic_rollback (test_risk.PostgresRiskTests.test_immutable_scores_and_atomic_rollback) ... ok
+test_overlap_and_fingerprint_gated_label_release (test_risk.PostgresRiskTests.test_overlap_and_fingerprint_gated_label_release) ... ok
+test_category_boundaries_and_maximum (test_risk.RiskTests.test_category_boundaries_and_maximum) ... ok
+test_confusion_and_zero_denominators (test_risk.RiskTests.test_confusion_and_zero_denominators) ... ok
+test_diagnostics_disabled_and_missing_controls_do_not_add_points (test_risk.RiskTests.test_diagnostics_disabled_and_missing_controls_do_not_add_points) ... ok
+test_fingerprint_mismatch_stops_release (test_risk.RiskTests.test_fingerprint_mismatch_stops_release) ... ok
+test_overall_cap_and_config_validation (test_risk.RiskTests.test_overall_cap_and_config_validation) ... ok
+test_ranking_ties_and_undefined_auc (test_risk.RiskTests.test_ranking_ties_and_undefined_auc) ... ok
+test_weights_deduplication_and_group_cap_reconstruction (test_risk.RiskTests.test_weights_deduplication_and_group_cap_reconstruction) ... ok
+test_empty_overview_and_dataset_selection (test_workspace.WorkspacePostgresTests.test_empty_overview_and_dataset_selection) ... 2026-12-01 20:13:16.838 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_end_to_end_streamlit_audit_score_case_reload_and_export (test_workspace.WorkspacePostgresTests.test_end_to_end_streamlit_audit_score_case_reload_and_export) ... 2026-12-01 20:13:19.195 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 20:13:19.195 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 20:13:19.997 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 20:13:19.997 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 20:13:20.815 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 20:13:20.815 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 20:13:21.012 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 20:13:21.012 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_ingestion_reconciliation_and_invalid_configuration (test_workspace.WorkspacePostgresTests.test_ingestion_reconciliation_and_invalid_configuration) ... 2026-12-01 20:13:21.423 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_cache_invalidation_advances_revision (test_workspace.WorkspaceUnitTests.test_cache_invalidation_advances_revision) ... 2026-12-01 20:13:21.679 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_connectivity_error_is_sanitized (test_workspace.WorkspaceUnitTests.test_connectivity_error_is_sanitized) ... 2026-12-01 20:13:21.689 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_formula_injection_in_both_formats (test_workspace.WorkspaceUnitTests.test_formula_injection_in_both_formats) ... ok
+test_upload_formats_mapping_and_size (test_workspace.WorkspaceUnitTests.test_upload_formats_mapping_and_size) ... ok
+
+----------------------------------------------------------------------
+Ran 56 tests in 26.728s
+
+OK

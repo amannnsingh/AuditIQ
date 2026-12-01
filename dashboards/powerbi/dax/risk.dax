@@ -1,0 +1,47 @@
+// Scored Transactions
+Scored Transactions =
+IF(NOT ISBLANK([Selected Score Run]), COALESCE(COUNTROWS(FactRiskScores), 0))
+
+// Weighted Review Triggers
+Weighted Review Triggers =
+IF(NOT ISBLANK([Selected Score Run]), COALESCE(CALCULATE(COUNTROWS(FactRiskScores), FactRiskScores[review_trigger] = TRUE()), 0))
+
+// High-Priority Transactions
+High-Priority Transactions =
+IF(NOT ISBLANK([Selected Score Run]), COALESCE(CALCULATE(COUNTROWS(FactRiskScores), FactRiskScores[category] IN {"high", "critical"}), 0))
+
+// Medium-Priority Transactions
+Medium-Priority Transactions =
+IF(NOT ISBLANK([Selected Score Run]), COALESCE(CALCULATE(COUNTROWS(FactRiskScores), FactRiskScores[category] = "medium"), 0))
+
+// Diagnostic-Only Transactions
+Diagnostic-Only Transactions =
+IF(NOT ISBLANK([Selected Score Run]), COALESCE(CALCULATE(COUNTROWS(FactRiskScores), FactRiskScores[diagnostic_only] = TRUE()), 0))
+
+// No Review Trigger Transactions
+No Review Trigger Transactions =
+IF(NOT ISBLANK([Selected Score Run]), COALESCE(CALCULATE(COUNTROWS(FactRiskScores), FactRiskScores[category] = "no_review_trigger"), 0))
+
+// Average Risk Score
+Average Risk Score =
+IF(NOT ISBLANK([Selected Score Run]), AVERAGE(FactRiskScores[final_score]))
+
+// Maximum Risk Score
+Maximum Risk Score =
+IF(NOT ISBLANK([Selected Score Run]), MAX(FactRiskScores[final_score]))
+
+// High-Priority Transaction Value
+High-Priority Transaction Value =
+IF(NOT ISBLANK([Selected Score Run]), COALESCE(CALCULATE(SUM(FactRiskScores[amount]), FactRiskScores[category] IN {"high", "critical"}), 0))
+
+// Multiple-Control Findings
+Multiple-Control Findings =
+IF(NOT ISBLANK([Selected Score Run]), COALESCE(CALCULATE(COUNTROWS(FactRiskScores), FactRiskScores[triggered_count] > 1), 0))
+
+// Review Rate
+Review Rate =
+DIVIDE([Weighted Review Triggers], [Scored Transactions])
+
+// High-Priority Review Rate
+High-Priority Review Rate =
+DIVIDE([High-Priority Transactions], [Scored Transactions])

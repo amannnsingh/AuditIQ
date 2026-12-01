@@ -1,0 +1,14 @@
+source_csv: data/raw/PS_20174392719_1491204439457_log.csv
+source_url: https://www.kaggle.com/datasets/ealaxi/paysim1
+license: CC BY-SA 4.0
+target_rows: 100000
+memory_limit: 2GB
+evaluation_window:
+  start: 1
+  end: 48
+eda:
+  expected_rows: 108717
+  balance_tolerance: 0.01
+  minimum_threshold_group: 100
+  scatter_sample_size: 3500
+  scatter_seed: 312

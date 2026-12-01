@@ -1,0 +1,1 @@
+Audit IQ Desktop reports consume only the explicit approved reporting view list in reporting_grants.sql. Use database/migrations/010_powerbi_reporting.sql to recreate the views. Do not grant SELECT on all tables in public.

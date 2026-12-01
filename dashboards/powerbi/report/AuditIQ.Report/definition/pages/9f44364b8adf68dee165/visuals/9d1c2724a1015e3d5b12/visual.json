@@ -1,0 +1,258 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "9d1c2724a1015e3d5b12",
+  "position": {
+    "x": 24,
+    "y": 597,
+    "width": 1552,
+    "height": 158,
+    "z": 15000,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimTransaction"
+                    }
+                  },
+                  "Property": "transaction_key"
+                }
+              },
+              "queryRef": "DimTransaction.transaction_key",
+              "nativeQueryRef": "transaction_key"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAuditExceptions"
+                    }
+                  },
+                  "Property": "audit_run_id"
+                }
+              },
+              "queryRef": "FactAuditExceptions.audit_run_id",
+              "nativeQueryRef": "audit_run_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAuditExceptions"
+                    }
+                  },
+                  "Property": "rule_id"
+                }
+              },
+              "queryRef": "FactAuditExceptions.rule_id",
+              "nativeQueryRef": "rule_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAuditExceptions"
+                    }
+                  },
+                  "Property": "finding_key"
+                }
+              },
+              "queryRef": "FactAuditExceptions.finding_key",
+              "nativeQueryRef": "finding_key"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAuditExceptions"
+                    }
+                  },
+                  "Property": "classification"
+                }
+              },
+              "queryRef": "FactAuditExceptions.classification",
+              "nativeQueryRef": "classification"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAuditExceptions"
+                    }
+                  },
+                  "Property": "observed_value"
+                }
+              },
+              "queryRef": "FactAuditExceptions.observed_value",
+              "nativeQueryRef": "observed_value"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAuditExceptions"
+                    }
+                  },
+                  "Property": "expected_value"
+                }
+              },
+              "queryRef": "FactAuditExceptions.expected_value",
+              "nativeQueryRef": "expected_value"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAuditExceptions"
+                    }
+                  },
+                  "Property": "threshold"
+                }
+              },
+              "queryRef": "FactAuditExceptions.threshold",
+              "nativeQueryRef": "threshold"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAuditExceptions"
+                    }
+                  },
+                  "Property": "signed_residual"
+                }
+              },
+              "queryRef": "FactAuditExceptions.signed_residual",
+              "nativeQueryRef": "signed_residual"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAuditExceptions"
+                    }
+                  },
+                  "Property": "explanation"
+                }
+              },
+              "queryRef": "FactAuditExceptions.explanation",
+              "nativeQueryRef": "explanation"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAuditExceptions"
+                    }
+                  },
+                  "Property": "structured_evidence"
+                }
+              },
+              "queryRef": "FactAuditExceptions.structured_evidence",
+              "nativeQueryRef": "structured_evidence"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Triggered findings · observed, expected and threshold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0c3c08a8aff86ae93d4f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDataset"
+              }
+            },
+            "Property": "Evidence In Selected Audit"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "s",
+              "Entity": "DimDataset",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 0,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "s"
+                        }
+                      },
+                      "Property": "Evidence In Selected Audit"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

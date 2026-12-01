@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "9f9d837542f859d54921",
+  "position": {
+    "x": 1080,
+    "y": 92,
+    "width": 496,
+    "height": 66,
+    "z": 6000,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDataset"
+                    }
+                  },
+                  "Property": "Scope Status"
+                }
+              },
+              "queryRef": "DimDataset.Scope Status",
+              "nativeQueryRef": "Scope Status"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

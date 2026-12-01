@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "20f0a92368d3297c627c",
+  "position": {
+    "x": 466,
+    "y": 168,
+    "width": 213,
+    "height": 86,
+    "z": 9000,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDataset"
+                    }
+                  },
+                  "Property": "Average Transaction Amount"
+                }
+              },
+              "queryRef": "DimDataset.Average Transaction Amount",
+              "nativeQueryRef": "Average Transaction Amount"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

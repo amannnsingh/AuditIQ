@@ -1,0 +1,31 @@
+table DimControl
+
+	column control_key
+		dataType: string
+		sourceColumn: control_key
+		summarizeBy: none
+
+	column rule_id
+		dataType: string
+		sourceColumn: rule_id
+		summarizeBy: none
+
+	column rule_name
+		dataType: string
+		sourceColumn: rule_name
+		summarizeBy: none
+
+	column version
+		dataType: int64
+		sourceColumn: version
+		summarizeBy: none
+
+	partition DimControl = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PgServer, PgDatabase, [CreateNavigationProperties=false]),
+			    Approved = Source{[Schema="public", Item="bi_control"]}[Data],
+			    Typed = Table.TransformColumnTypes(Approved, {{"control_key", type text}, {"rule_id", type text}, {"rule_name", type text}, {"version", Int64.Type}}, "en-US")
+			in
+			    Typed

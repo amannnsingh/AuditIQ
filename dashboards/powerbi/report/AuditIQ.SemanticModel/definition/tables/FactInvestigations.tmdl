@@ -1,0 +1,61 @@
+table FactInvestigations
+
+	column case_id
+		dataType: string
+		sourceColumn: case_id
+		summarizeBy: none
+
+	column scope_key
+		dataType: string
+		sourceColumn: scope_key
+		summarizeBy: none
+
+	column transaction_key
+		dataType: string
+		sourceColumn: transaction_key
+		summarizeBy: none
+
+	column investigation_status
+		dataType: string
+		sourceColumn: investigation_status
+		summarizeBy: none
+
+	column priority
+		dataType: string
+		sourceColumn: priority
+		summarizeBy: none
+
+	column reviewer
+		dataType: string
+		sourceColumn: reviewer
+		summarizeBy: none
+
+	column created_utc
+		dataType: dateTime
+		sourceColumn: created_utc
+		summarizeBy: none
+
+	column updated_utc
+		dataType: dateTime
+		sourceColumn: updated_utc
+		summarizeBy: none
+
+	column resolution
+		dataType: string
+		sourceColumn: resolution
+		summarizeBy: none
+
+	column resolution_hours
+		dataType: double
+		sourceColumn: resolution_hours
+		summarizeBy: none
+
+	partition FactInvestigations = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PgServer, PgDatabase, [CreateNavigationProperties=false]),
+			    Approved = Source{[Schema="public", Item="bi_investigations"]}[Data],
+			    Typed = Table.TransformColumnTypes(Approved, {{"case_id", type text}, {"scope_key", type text}, {"transaction_key", type text}, {"investigation_status", type text}, {"priority", type text}, {"reviewer", type text}, {"created_utc", type datetime}, {"updated_utc", type datetime}, {"resolution", type text}, {"resolution_hours", type number}}, "en-US")
+			in
+			    Typed

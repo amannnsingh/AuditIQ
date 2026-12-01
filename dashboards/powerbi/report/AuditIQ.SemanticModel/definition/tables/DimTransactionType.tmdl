@@ -1,0 +1,16 @@
+table DimTransactionType
+
+	column transaction_type
+		dataType: string
+		sourceColumn: transaction_type
+		summarizeBy: none
+
+	partition DimTransactionType = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PgServer, PgDatabase, [CreateNavigationProperties=false]),
+			    Approved = Source{[Schema="public", Item="bi_type"]}[Data],
+			    Typed = Table.TransformColumnTypes(Approved, {{"transaction_type", type text}}, "en-US")
+			in
+			    Typed

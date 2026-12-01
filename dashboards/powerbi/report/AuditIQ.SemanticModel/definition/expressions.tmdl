@@ -1,0 +1,3 @@
+expression PgServer = "localhost:5432" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+expression PgDatabase = "audit_iq" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

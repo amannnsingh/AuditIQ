@@ -1,0 +1,61 @@
+table FactControlExecution
+
+	column audit_run_id
+		dataType: string
+		sourceColumn: audit_run_id
+		summarizeBy: none
+
+	column control_key
+		dataType: string
+		sourceColumn: control_key
+		summarizeBy: none
+
+	column execution_status
+		dataType: string
+		sourceColumn: execution_status
+		summarizeBy: none
+
+	column eligible
+		dataType: int64
+		sourceColumn: eligible
+		summarizeBy: none
+
+	column evaluated
+		dataType: int64
+		sourceColumn: evaluated
+		summarizeBy: none
+
+	column flagged
+		dataType: int64
+		sourceColumn: flagged
+		summarizeBy: none
+
+	column not_applicable
+		dataType: int64
+		sourceColumn: not_applicable
+		summarizeBy: none
+
+	column exception_count
+		dataType: int64
+		sourceColumn: exception_count
+		summarizeBy: none
+
+	column duration_seconds
+		dataType: double
+		sourceColumn: duration_seconds
+		summarizeBy: none
+
+	column reason
+		dataType: string
+		sourceColumn: reason
+		summarizeBy: none
+
+	partition FactControlExecution = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PgServer, PgDatabase, [CreateNavigationProperties=false]),
+			    Approved = Source{[Schema="public", Item="bi_control_execution"]}[Data],
+			    Typed = Table.TransformColumnTypes(Approved, {{"audit_run_id", type text}, {"control_key", type text}, {"execution_status", type text}, {"eligible", Int64.Type}, {"evaluated", Int64.Type}, {"flagged", Int64.Type}, {"not_applicable", Int64.Type}, {"exception_count", Int64.Type}, {"duration_seconds", type number}, {"reason", type text}}, "en-US")
+			in
+			    Typed

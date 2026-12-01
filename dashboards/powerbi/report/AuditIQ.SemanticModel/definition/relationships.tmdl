@@ -1,0 +1,83 @@
+relationship 4ba5076a-a860-51c0-b449-eb2b9a4ac22e
+	fromColumn: DimRunScope.dataset_id
+	toColumn: DimDataset.dataset_id
+
+relationship 98ac4db8-748e-5bfc-9d7c-14e4889b7973
+	fromColumn: FactTransactions.dataset_id
+	toColumn: DimDataset.dataset_id
+
+relationship 304935bb-8a5f-5686-ae77-40e6c63f0b24
+	fromColumn: FactAuditExceptions.dataset_id
+	toColumn: DimDataset.dataset_id
+
+relationship 3f535154-4964-59b3-8eee-7b320fdecae0
+	fromColumn: FactRiskScores.scope_key
+	toColumn: DimRunScope.scope_key
+
+relationship ed3afdd6-c872-534d-83d2-315539df6f29
+	fromColumn: FactInvestigations.scope_key
+	toColumn: DimRunScope.scope_key
+
+relationship bfa02e27-4fd8-5ca4-bcf1-b18b0f74e397
+	fromColumn: FactInvestigationEvents.case_id
+	toColumn: FactInvestigations.case_id
+
+relationship 026bbac9-70ac-5a4c-b281-930f97c811a8
+	fromColumn: FactRiskScores.category
+	toColumn: DimRiskCategory.category
+
+relationship 655c03d4-bb90-5e6d-8049-899b6250138c
+	fromColumn: FactRiskScores.investigation_status
+	toColumn: DimInvestigationStatus.investigation_status
+
+relationship d7869654-263e-554c-b9ca-651cefc01842
+	fromColumn: FactInvestigations.investigation_status
+	toColumn: DimInvestigationStatus.investigation_status
+
+relationship adfbadcc-3a0c-52dc-9a6a-6365de41fa7c
+	fromColumn: FactAuditExceptions.control_key
+	toColumn: DimControl.control_key
+
+relationship 3c4ec35d-18f4-5057-a2d9-f92f9ca5538e
+	fromColumn: FactControlExecution.control_key
+	toColumn: DimControl.control_key
+
+relationship 5a71b74e-23a0-50e8-a599-c55678170048
+	fromColumn: FactTransactions.simulation_hour
+	toColumn: DimSimulationHour.simulation_hour
+
+relationship 845eaf50-9cfb-5473-a235-3b58e408be7b
+	fromColumn: FactTransactions.transaction_type
+	toColumn: DimTransactionType.transaction_type
+
+relationship a1b99c55-b7da-51ff-bc31-8e926a6515c3
+	fromColumn: FactTransactions.transaction_key
+	toColumn: DimTransaction.transaction_key
+
+relationship 7070aebc-49ae-57d4-8c12-e4631720600f
+	fromColumn: FactAuditExceptions.simulation_hour
+	toColumn: DimSimulationHour.simulation_hour
+
+relationship 2624357f-249c-5936-8a7a-247ae9f45de4
+	fromColumn: FactAuditExceptions.transaction_type
+	toColumn: DimTransactionType.transaction_type
+
+relationship 5d02b50a-6a36-57a3-90fa-e6f3cfa4e7fc
+	fromColumn: FactAuditExceptions.transaction_key
+	toColumn: DimTransaction.transaction_key
+
+relationship c2a31f8b-1b37-5a6c-845b-11a11a7a8c29
+	fromColumn: FactRiskScores.simulation_hour
+	toColumn: DimSimulationHour.simulation_hour
+
+relationship b5b6777a-377b-523d-a184-96f2e97df3f9
+	fromColumn: FactRiskScores.transaction_type
+	toColumn: DimTransactionType.transaction_type
+
+relationship 2b7e54ed-9698-5120-a057-6fd0e13be3a6
+	fromColumn: FactRiskScores.transaction_key
+	toColumn: DimTransaction.transaction_key
+
+relationship 5707e2b2-e5b9-5da2-b565-e6b8c9f01f2d
+	fromColumn: FactInvestigations.transaction_key
+	toColumn: DimTransaction.transaction_key

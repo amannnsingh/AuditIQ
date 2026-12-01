@@ -1,0 +1,11 @@
+// Selected Audit
+Selected Audit =
+IF(HASONEVALUE(DimDataset[dataset_id]), SELECTEDVALUE(DimRunScope[audit_run_id]))
+
+// Selected Score Run
+Selected Score Run =
+IF(HASONEVALUE(DimDataset[dataset_id]), SELECTEDVALUE(DimRunScope[scoring_run_id]))
+
+// Scope Status
+Scope Status =
+SWITCH(TRUE(), NOT HASONEVALUE(DimDataset[dataset_id]), "Select one dataset", SELECTEDVALUE(DimDataset[detail_available]) = FALSE(), "Calibration detail stays in PostgreSQL", ISBLANK([Selected Audit]), "Select a compatible audit and score pair", ISBLANK([Selected Score Run]), "Audit available · no score run", "Compatible audit and scoring run")

@@ -1,0 +1,6 @@
+duckdb==1.4.4
+PyYAML==6.0.3
+SQLAlchemy==2.0.48
+psycopg[binary]==3.3.3
+openpyxl==3.1.5
+python-dotenv==1.2.1
