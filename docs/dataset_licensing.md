@@ -9,3 +9,5 @@ The acquisition record identifies CC BY-SA 4.0 for this Kaggle release. Kaggle's
 - The [MIT License](../LICENSE) covers original Audit IQ code and materials that Aman Singh has the right to license. PaySim and other third-party materials retain their own terms.
 
 Follow [acquisition and preprocessing instructions](dataset_provenance.md). Compare the CSV checksum with the [aggregate profile](../data/reports/initial_data_profile.json) before reproducing the frozen windows.
+
+Phase 8C verified the CC BY-SA 4.0 designation on the publisher's official Kaggle metadata. The limited public demo bundle contains cohort-level aggregates with attribution, transformation notes and CC BY-SA 4.0 terms. [Public demo data notes](../public_demo/README.md)

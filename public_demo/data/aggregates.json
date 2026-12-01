@@ -1,0 +1,602 @@
+{
+  "provenance": {
+    "dataset": "PaySim (ealaxi/paysim1)",
+    "exported_at_utc": "2026-12-01T18:56:18+00:00",
+    "evaluation_id": "f7ad87bd-029f-4ed0-8725-bfa5ab7844fb",
+    "data_license": "CC BY-SA 4.0"
+  },
+  "cohorts": {
+    "Development": {
+      "ids": {
+        "dataset_id": "98a66d20-f867-5b5f-85ea-53ef9bd11bd5",
+        "audit_run_id": "90b6d465-0e3a-4c49-a5dd-465858b43e02",
+        "scoring_run_id": "4f368d48-f847-4cd2-a9a7-a828b27f1e25"
+      },
+      "totals": {
+        "transactions": 108717,
+        "recorded_value": "19102540693.86"
+      },
+      "types": [
+        {
+          "transaction_type": "CASH_IN",
+          "transactions": 21981,
+          "recorded_value": "3846102486.82"
+        },
+        {
+          "transaction_type": "CASH_OUT",
+          "transactions": 33848,
+          "recorded_value": "6615077731.56"
+        },
+        {
+          "transaction_type": "DEBIT",
+          "transactions": 1064,
+          "recorded_value": "4375667.34"
+        },
+        {
+          "transaction_type": "PAYMENT",
+          "transactions": 42528,
+          "recorded_value": "466499907.26"
+        },
+        {
+          "transaction_type": "TRANSFER",
+          "transactions": 9296,
+          "recorded_value": "8170484900.88"
+        }
+      ],
+      "hours": [
+        {
+          "simulation_hour": 1,
+          "transactions": 2708,
+          "recorded_value": "285429181.15"
+        },
+        {
+          "simulation_hour": 2,
+          "transactions": 1014,
+          "recorded_value": "85921604.02"
+        },
+        {
+          "simulation_hour": 3,
+          "transactions": 552,
+          "recorded_value": "43293884.42"
+        },
+        {
+          "simulation_hour": 4,
+          "transactions": 565,
+          "recorded_value": "72910028.57"
+        },
+        {
+          "simulation_hour": 5,
+          "transactions": 665,
+          "recorded_value": "45548089.75"
+        },
+        {
+          "simulation_hour": 6,
+          "transactions": 1660,
+          "recorded_value": "164310551.22"
+        },
+        {
+          "simulation_hour": 7,
+          "transactions": 6837,
+          "recorded_value": "832930814.24"
+        },
+        {
+          "simulation_hour": 8,
+          "transactions": 21097,
+          "recorded_value": "3439602407.35"
+        },
+        {
+          "simulation_hour": 9,
+          "transactions": 37628,
+          "recorded_value": "7008379239.43"
+        },
+        {
+          "simulation_hour": 10,
+          "transactions": 35991,
+          "recorded_value": "7124214893.71"
+        }
+      ],
+      "categories": [
+        {
+          "risk_category": "No review trigger",
+          "transactions": 106406
+        },
+        {
+          "risk_category": "Medium",
+          "transactions": 962
+        },
+        {
+          "risk_category": "High",
+          "transactions": 1349
+        }
+      ],
+      "transaction_disposition": {
+        "weighted_review": 2311,
+        "diagnostic_only": 54914,
+        "neither": 51492
+      },
+      "controls": [
+        {
+          "rule_id": "R01",
+          "rule_name": "Potential duplicate transactions",
+          "execution_status": "applicable",
+          "eligible": 108717,
+          "evaluated": 108717,
+          "not_applicable": 0,
+          "flagged": 0,
+          "exception_count": 0
+        },
+        {
+          "rule_id": "R02",
+          "rule_name": "High-value transactions",
+          "execution_status": "applicable",
+          "eligible": 108717,
+          "evaluated": 108717,
+          "not_applicable": 0,
+          "flagged": 1505,
+          "exception_count": 1505
+        },
+        {
+          "rule_id": "R03",
+          "rule_name": "Balance reconciliation diagnostics",
+          "execution_status": "applicable",
+          "eligible": 108717,
+          "evaluated": 108717,
+          "not_applicable": 0,
+          "flagged": 56594,
+          "exception_count": 63461
+        },
+        {
+          "rule_id": "R04",
+          "rule_name": "Unusual transaction amounts",
+          "execution_status": "applicable",
+          "eligible": 108717,
+          "evaluated": 108717,
+          "not_applicable": 0,
+          "flagged": 2155,
+          "exception_count": 2155
+        },
+        {
+          "rule_id": "R05",
+          "rule_name": "Repeated aggregate payments",
+          "execution_status": "disabled",
+          "eligible": 0,
+          "evaluated": 0,
+          "not_applicable": 0,
+          "flagged": 0,
+          "exception_count": 0
+        }
+      ],
+      "findings": [
+        {
+          "classification": "diagnostic",
+          "findings": 63461
+        },
+        {
+          "classification": "review",
+          "findings": 3660
+        }
+      ]
+    },
+    "Holdout": {
+      "ids": {
+        "dataset_id": "dedae8bc-05ba-5c94-8d23-50faa2923902",
+        "audit_run_id": "207fa047-4ffb-4164-87b5-601ca1b46aa8",
+        "scoring_run_id": "5502124d-8a1b-473d-adcd-fd4619325df9"
+      },
+      "totals": {
+        "transactions": 29310,
+        "recorded_value": "4277631833.22"
+      },
+      "types": [
+        {
+          "transaction_type": "CASH_IN",
+          "transactions": 4985,
+          "recorded_value": "807999438.80"
+        },
+        {
+          "transaction_type": "CASH_OUT",
+          "transactions": 6492,
+          "recorded_value": "1476434826.04"
+        },
+        {
+          "transaction_type": "DEBIT",
+          "transactions": 364,
+          "recorded_value": "2063530.50"
+        },
+        {
+          "transaction_type": "PAYMENT",
+          "transactions": 14766,
+          "recorded_value": "129245477.50"
+        },
+        {
+          "transaction_type": "TRANSFER",
+          "transactions": 2703,
+          "recorded_value": "1861888560.38"
+        }
+      ],
+      "hours": [
+        {
+          "simulation_hour": 49,
+          "transactions": 764,
+          "recorded_value": "54845905.75"
+        },
+        {
+          "simulation_hour": 50,
+          "transactions": 6,
+          "recorded_value": "3345118.94"
+        },
+        {
+          "simulation_hour": 51,
+          "transactions": 14,
+          "recorded_value": "8313333.94"
+        },
+        {
+          "simulation_hour": 52,
+          "transactions": 8,
+          "recorded_value": "19349931.92"
+        },
+        {
+          "simulation_hour": 53,
+          "transactions": 10,
+          "recorded_value": "12617901.54"
+        },
+        {
+          "simulation_hour": 54,
+          "transactions": 4,
+          "recorded_value": "3577598.36"
+        },
+        {
+          "simulation_hour": 55,
+          "transactions": 12,
+          "recorded_value": "4969150.82"
+        },
+        {
+          "simulation_hour": 56,
+          "transactions": 18,
+          "recorded_value": "21799570.76"
+        },
+        {
+          "simulation_hour": 57,
+          "transactions": 6,
+          "recorded_value": "3053734.92"
+        },
+        {
+          "simulation_hour": 58,
+          "transactions": 20,
+          "recorded_value": "40832628.86"
+        },
+        {
+          "simulation_hour": 59,
+          "transactions": 20,
+          "recorded_value": "25707837.72"
+        },
+        {
+          "simulation_hour": 60,
+          "transactions": 12,
+          "recorded_value": "5051824.60"
+        },
+        {
+          "simulation_hour": 61,
+          "transactions": 14,
+          "recorded_value": "10326374.76"
+        },
+        {
+          "simulation_hour": 62,
+          "transactions": 8,
+          "recorded_value": "4512316.56"
+        },
+        {
+          "simulation_hour": 63,
+          "transactions": 8,
+          "recorded_value": "4106789.76"
+        },
+        {
+          "simulation_hour": 64,
+          "transactions": 18,
+          "recorded_value": "14681327.96"
+        },
+        {
+          "simulation_hour": 65,
+          "transactions": 20,
+          "recorded_value": "16326827.82"
+        },
+        {
+          "simulation_hour": 66,
+          "transactions": 24,
+          "recorded_value": "43525991.12"
+        },
+        {
+          "simulation_hour": 67,
+          "transactions": 6,
+          "recorded_value": "2354600.56"
+        },
+        {
+          "simulation_hour": 68,
+          "transactions": 18,
+          "recorded_value": "29882358.08"
+        },
+        {
+          "simulation_hour": 69,
+          "transactions": 20,
+          "recorded_value": "41458369.28"
+        },
+        {
+          "simulation_hour": 70,
+          "transactions": 6,
+          "recorded_value": "2941247.94"
+        },
+        {
+          "simulation_hour": 71,
+          "transactions": 20,
+          "recorded_value": "13655351.44"
+        },
+        {
+          "simulation_hour": 72,
+          "transactions": 14,
+          "recorded_value": "59848379.22"
+        },
+        {
+          "simulation_hour": 73,
+          "transactions": 8,
+          "recorded_value": "2582474.42"
+        },
+        {
+          "simulation_hour": 74,
+          "transactions": 22,
+          "recorded_value": "33794195.06"
+        },
+        {
+          "simulation_hour": 75,
+          "transactions": 8,
+          "recorded_value": "5970615.06"
+        },
+        {
+          "simulation_hour": 76,
+          "transactions": 4,
+          "recorded_value": "4152727.08"
+        },
+        {
+          "simulation_hour": 77,
+          "transactions": 10,
+          "recorded_value": "35925500.00"
+        },
+        {
+          "simulation_hour": 78,
+          "transactions": 10,
+          "recorded_value": "11208144.90"
+        },
+        {
+          "simulation_hour": 79,
+          "transactions": 10,
+          "recorded_value": "6261606.14"
+        },
+        {
+          "simulation_hour": 80,
+          "transactions": 10,
+          "recorded_value": "2992622.60"
+        },
+        {
+          "simulation_hour": 81,
+          "transactions": 10,
+          "recorded_value": "10202118.94"
+        },
+        {
+          "simulation_hour": 82,
+          "transactions": 10,
+          "recorded_value": "35812474.28"
+        },
+        {
+          "simulation_hour": 83,
+          "transactions": 12,
+          "recorded_value": "10608310.40"
+        },
+        {
+          "simulation_hour": 84,
+          "transactions": 16,
+          "recorded_value": "36611285.98"
+        },
+        {
+          "simulation_hour": 85,
+          "transactions": 14,
+          "recorded_value": "25618937.12"
+        },
+        {
+          "simulation_hour": 86,
+          "transactions": 18,
+          "recorded_value": "53565564.56"
+        },
+        {
+          "simulation_hour": 87,
+          "transactions": 6,
+          "recorded_value": "2627321.58"
+        },
+        {
+          "simulation_hour": 88,
+          "transactions": 8,
+          "recorded_value": "34628042.40"
+        },
+        {
+          "simulation_hour": 89,
+          "transactions": 6,
+          "recorded_value": "2157581.12"
+        },
+        {
+          "simulation_hour": 90,
+          "transactions": 16,
+          "recorded_value": "20774510.34"
+        },
+        {
+          "simulation_hour": 91,
+          "transactions": 8,
+          "recorded_value": "4339885.10"
+        },
+        {
+          "simulation_hour": 92,
+          "transactions": 10,
+          "recorded_value": "3754118.76"
+        },
+        {
+          "simulation_hour": 93,
+          "transactions": 4444,
+          "recorded_value": "608142230.27"
+        },
+        {
+          "simulation_hour": 94,
+          "transactions": 10372,
+          "recorded_value": "1286675245.12"
+        },
+        {
+          "simulation_hour": 95,
+          "transactions": 6858,
+          "recorded_value": "853594039.56"
+        },
+        {
+          "simulation_hour": 96,
+          "transactions": 6350,
+          "recorded_value": "738547809.80"
+        }
+      ],
+      "categories": [
+        {
+          "risk_category": "No review trigger",
+          "transactions": 28663
+        },
+        {
+          "risk_category": "Medium",
+          "transactions": 195
+        },
+        {
+          "risk_category": "High",
+          "transactions": 452
+        }
+      ],
+      "transaction_disposition": {
+        "weighted_review": 647,
+        "diagnostic_only": 13554,
+        "neither": 15109
+      },
+      "controls": [
+        {
+          "rule_id": "R01",
+          "rule_name": "Potential duplicate transactions",
+          "execution_status": "applicable",
+          "eligible": 29310,
+          "evaluated": 29310,
+          "not_applicable": 0,
+          "flagged": 0,
+          "exception_count": 0
+        },
+        {
+          "rule_id": "R02",
+          "rule_name": "High-value transactions",
+          "execution_status": "applicable",
+          "eligible": 29310,
+          "evaluated": 29310,
+          "not_applicable": 0,
+          "flagged": 469,
+          "exception_count": 469
+        },
+        {
+          "rule_id": "R03",
+          "rule_name": "Balance reconciliation diagnostics",
+          "execution_status": "applicable",
+          "eligible": 29310,
+          "evaluated": 29310,
+          "not_applicable": 0,
+          "flagged": 13981,
+          "exception_count": 14036
+        },
+        {
+          "rule_id": "R04",
+          "rule_name": "Unusual transaction amounts",
+          "execution_status": "applicable",
+          "eligible": 29310,
+          "evaluated": 29310,
+          "not_applicable": 0,
+          "flagged": 630,
+          "exception_count": 630
+        },
+        {
+          "rule_id": "R05",
+          "rule_name": "Repeated aggregate payments",
+          "execution_status": "disabled",
+          "eligible": 0,
+          "evaluated": 0,
+          "not_applicable": 0,
+          "flagged": 0,
+          "exception_count": 0
+        }
+      ],
+      "findings": [
+        {
+          "classification": "diagnostic",
+          "findings": 14036
+        },
+        {
+          "classification": "review",
+          "findings": 1099
+        }
+      ]
+    }
+  },
+  "evaluation": {
+    "strategies": [
+      {
+        "metric_key": "A_all_findings",
+        "tp": 416,
+        "fp": 13785,
+        "tn": 14953,
+        "fn": 156,
+        "precision": 0.029293711710442927,
+        "recall": 0.7272727272727273,
+        "f1": 0.056318960265348945,
+        "lift": 1.501046661246647,
+        "review_rate": 0.4845104060047765,
+        "value_coverage": 0.9620014733511815
+      },
+      {
+        "metric_key": "B_review_only",
+        "tp": 188,
+        "fp": 459,
+        "tn": 28279,
+        "fn": 384,
+        "precision": 0.29057187017001546,
+        "recall": 0.32867132867132864,
+        "f1": 0.3084495488105004,
+        "lift": 14.889268382313205,
+        "review_rate": 0.02207437734561583,
+        "value_coverage": 0.8218979886609902
+      },
+      {
+        "metric_key": "C_score_ge_25",
+        "tp": 188,
+        "fp": 459,
+        "tn": 28279,
+        "fn": 384,
+        "precision": 0.29057187017001546,
+        "recall": 0.32867132867132864,
+        "f1": 0.3084495488105004,
+        "lift": 14.889268382313205,
+        "review_rate": 0.02207437734561583,
+        "value_coverage": 0.8218979886609902
+      },
+      {
+        "metric_key": "D_score_ge_40",
+        "tp": 181,
+        "fp": 271,
+        "tn": 28467,
+        "fn": 391,
+        "precision": 0.4004424778761062,
+        "recall": 0.31643356643356646,
+        "f1": 0.353515625,
+        "lift": 20.519176619840337,
+        "review_rate": 0.015421357898328216,
+        "value_coverage": 0.8028164709288079
+      }
+    ],
+    "ranking": {
+      "average_precision": 0.14337072148984284,
+      "roc_auc": 0.6573270533836684
+    }
+  }
+}

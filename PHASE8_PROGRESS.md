@@ -24,3 +24,11 @@ Phase 8A local preparation is complete. Publication, source-code licensing, and 
 - Published the initial release to [AuditIQ](https://github.com/amannnsingh/AuditIQ) on main at `8344ed45f22534cbe84ff3aac7bce908ffd5be71`. GitHub reported Public visibility, the approved description, all 12 topics and MIT detection. The remote tree matched all 258 reviewed paths. GitHub rendered the README and both images, and public image downloads matched the approved screenshot bytes.
 
 Phase 8B publication is complete. Phase 8C and deployment await approval.
+
+## Phase 8C public Streamlit demo
+
+- Recovered the verified local and GitHub checkpoints. Confirmed Community Cloud free hosting, public GitHub defaults, Python 3.12, entrypoint-local dependency and configuration precedence, resource limits and 12-hour hibernation. Kaggle's official PaySim metadata identifies CC BY-SA 4.0.
+- Created the standalone entrypoint directory, hosting configuration and minimal runtime dependency list. Added an explicit read-only, scope-pinned PostgreSQL aggregate exporter.
+- Implemented the read-only Streamlit experience with cohort-specific financial and audit views, fixed Holdout strategy comparison, confusion matrix, ranking summaries and provenance.
+- Exported 16,259 bytes of attributed aggregate data via a read-only PostgreSQL transaction. Counts and values reconciled across breakdowns, controls matched finding totals, and the frozen fingerprint and evaluation cohort matched.
+- Passed both standalone demo tests, including cohort switching and frozen evaluation isolation. Added local and Community Cloud setup instructions and documented CC BY-SA 4.0 terms for the aggregate bundle.

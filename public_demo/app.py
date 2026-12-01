@@ -1,0 +1,176 @@
+"""Public Audit IQ demo served from a small immutable aggregate snapshot."""
+import json
+from pathlib import Path
+
+import plotly.graph_objects as go
+import streamlit as st
+
+st.set_page_config(page_title="Audit IQ · Financial Risk & Audit Analytics", page_icon="📊", layout="wide")
+
+DATA = Path(__file__).resolve().parent / "data" / "aggregates.json"
+TEAL, BLUE, AMBER, NAVY = "#0F766E", "#356A9A", "#B57820", "#14283C"
+STRATEGIES = {
+    "A_all_findings": "A · All findings",
+    "B_review_only": "B · Weighted reviews",
+    "C_score_ge_25": "C · Score ≥25",
+    "D_score_ge_40": "D · Score ≥40",
+}
+
+
+@st.cache_data(show_spinner=False)
+def load_data():
+    return json.loads(DATA.read_text(encoding="utf-8"))
+
+
+def chart(trace, x_label="", y_label="", percent=False):
+    fig = go.Figure(trace)
+    fig.update_layout(
+        template="plotly_white", height=315, margin=dict(l=12, r=16, t=14, b=12),
+        font=dict(color=NAVY), xaxis_title=x_label, yaxis_title=y_label,
+        hoverlabel=dict(bgcolor="white"), showlegend=False, paper_bgcolor="#FFFFFF",
+    )
+    fig.update_yaxes(gridcolor="#E7EDF2", rangemode="tozero")
+    if percent:
+        fig.update_yaxes(tickformat=".0%", range=[0, 1.05])
+    st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+
+
+def overview(cohort):
+    totals = cohort["totals"]
+    disposition = cohort["transaction_disposition"]
+    cols = st.columns(4)
+    values = (
+        ("Transactions", f"{totals['transactions']:,}"),
+        ("Recorded value", f"{float(totals['recorded_value']):,.2f}"),
+        ("Weighted review triggers", f"{disposition['weighted_review']:,}"),
+        ("Diagnostic only", f"{disposition['diagnostic_only']:,}"),
+    )
+    for col, (label, value) in zip(cols, values):
+        col.metric(label, value, border=True)
+    st.caption("Amount units are unspecified. Hours refer to the simulation clock.")
+    left, right = st.columns([3, 2])
+    with left:
+        st.subheader("Transactions by simulation hour")
+        series = cohort["hours"]
+        chart(go.Scatter(
+            x=[row["simulation_hour"] for row in series], y=[row["transactions"] for row in series],
+            mode="lines+markers", line=dict(color=TEAL, width=3), marker=dict(size=5),
+            fill="tozeroy", fillcolor="rgba(15,118,110,0.12)",
+            hovertemplate="Hour %{x} · %{y:,} transactions<extra></extra>",
+        ), "Simulation hour", "Transactions")
+    with right:
+        st.subheader("Transaction mix")
+        series = sorted(cohort["types"], key=lambda row: row["transactions"])
+        chart(go.Bar(
+            x=[row["transactions"] for row in series], y=[row["transaction_type"] for row in series],
+            orientation="h", marker_color=BLUE,
+            hovertemplate="%{y} · %{x:,} transactions<extra></extra>",
+        ), "Transactions")
+    st.dataframe([
+        {"Transaction type": row["transaction_type"], "Transactions": row["transactions"],
+         "Recorded value": float(row["recorded_value"])}
+        for row in cohort["types"]
+    ], hide_index=True, width="stretch",
+       column_config={"Recorded value": st.column_config.NumberColumn(format="localized")})
+
+
+def controls(cohort):
+    left, right = st.columns(2)
+    with left:
+        st.subheader("Risk categories")
+        series = cohort["categories"]
+        colors = {"No review trigger": "#8293A2", "Not evaluated": "#8293A2",
+                  "Low": BLUE, "Medium": AMBER, "High": "#B84E29", "Critical": "#852A38"}
+        chart(go.Bar(
+            x=[row["risk_category"] for row in series], y=[row["transactions"] for row in series],
+            marker_color=[colors[row["risk_category"]] for row in series],
+            hovertemplate="%{x} · %{y:,} transactions<extra></extra>",
+        ), "", "Transactions")
+    with right:
+        st.subheader("Finding records by classification")
+        series = cohort["findings"]
+        chart(go.Bar(
+            x=[row["classification"].replace("_", " ").title() for row in series],
+            y=[row["findings"] for row in series], marker_color=TEAL,
+            hovertemplate="%{x} · %{y:,} findings<extra></extra>",
+        ), "", "Finding records")
+        st.caption("One transaction can produce several finding records. Diagnostic findings support review of data and control quality.")
+    st.subheader("Audit control execution")
+    st.dataframe([
+        {"Control": row["rule_id"], "Rule": row["rule_name"], "Status": row["execution_status"],
+         "Eligible": row["eligible"], "Evaluated": row["evaluated"],
+         "Flagged": row["flagged"], "Finding records": row["exception_count"]}
+        for row in cohort["controls"]
+    ], hide_index=True, width="stretch")
+
+
+def evaluation(snapshot):
+    st.subheader("Frozen Holdout · strategy comparison")
+    st.caption("Evaluation always uses the same 29,310 Holdout transactions and original simulated outcomes.")
+    strategies = {row["metric_key"]: row for row in snapshot["strategies"]}
+    selected = st.selectbox("Review strategy", list(strategies), index=3, format_func=STRATEGIES.__getitem__)
+    row = strategies[selected]
+    cols = st.columns(5)
+    for col, label, value in zip(cols, ("Precision", "Recall", "F1", "Lift", "Reviewed"), (
+        f"{row['precision']:.2%}", f"{row['recall']:.2%}", f"{row['f1']:.2%}",
+        f"{row['lift']:.2f}×", f"{row['tp'] + row['fp']:,}",
+    )):
+        col.metric(label, value, border=True)
+    st.info(f"This strategy reduces workload by {1-row['review_rate']:.2%} versus reviewing every Holdout transaction. "
+            f"It captures {row['tp']:,} simulator positives and leaves {row['fn']:,} outside the review queue.")
+    matrix, ranking = st.columns(2)
+    with matrix:
+        st.subheader("Confusion matrix")
+        st.table([
+            {"Simulator outcome": "Positive", "Queued": row["tp"], "Outside queue": row["fn"]},
+            {"Simulator outcome": "Negative", "Queued": row["fp"], "Outside queue": row["tn"]},
+        ])
+    with ranking:
+        st.subheader("Score ranking")
+        st.metric("Average precision", f"{snapshot['ranking']['average_precision']:.3f}")
+        st.metric("ROC AUC", f"{snapshot['ranking']['roc_auc']:.3f}")
+        st.caption("These summaries evaluate ranking across thresholds.")
+    st.dataframe([
+        {"Strategy": STRATEGIES[key], "Reviewed": item["tp"] + item["fp"],
+         "Precision": f"{item['precision']:.2%}", "Recall": f"{item['recall']:.2%}", "Lift": f"{item['lift']:.2f}×"}
+        for key, item in strategies.items()
+    ], hide_index=True, width="stretch")
+
+
+def methodology(data):
+    st.subheader("From transactions to a review queue")
+    st.markdown("""
+1. **Validate and scope.** The local pipeline validates source records and separates development, calibration and holdout by simulation hour.
+2. **Run the controls.** Versioned rules evaluate transaction patterns. Weighted triggers and diagnostic findings have different interpretations.
+3. **Prioritize review.** Control contributions, amount adjustments and caps produce an explainable score.
+4. **Evaluate on holdout.** Predictions are frozen before simulated outcomes are released. The fixed holdout supports comparison of review workload and recall.
+""")
+    st.caption("This portfolio demo uses simulated data. Scores prioritize internal review. It provides no production fraud detection or compliance certification.")
+    p = data["provenance"]
+    with st.expander("Snapshot provenance"):
+        st.write(f"{p['dataset']} · exported {p['exported_at_utc']} · data terms {p['data_license']}")
+        st.write(f"Frozen evaluation ID · {p['evaluation_id']}")
+        for name, cohort in data["cohorts"].items():
+            st.write(f"{name} dataset ID · {cohort['ids']['dataset_id']}")
+    st.markdown("[PaySim dataset](https://www.kaggle.com/datasets/ealaxi/paysim1) · "
+                "[Data license](https://creativecommons.org/licenses/by-sa/4.0/) · "
+                "[Audit IQ source and methodology](https://github.com/amannnsingh/AuditIQ)")
+
+
+data = load_data()
+st.title("Audit IQ")
+st.markdown("### Financial risk and internal audit analytics")
+st.caption("Read-only portfolio demo · Aggregate PaySim results")
+overview_tab, control_tab, evaluation_tab, method_tab = st.tabs(
+    ["Financial overview", "Risk and controls", "Holdout evaluation", "Methodology"]
+)
+with overview_tab:
+    financial_cohort = st.radio("Financial cohort", tuple(data["cohorts"]), index=1, horizontal=True)
+    overview(data["cohorts"][financial_cohort])
+with control_tab:
+    audit_cohort = st.radio("Audit cohort", tuple(data["cohorts"]), index=1, horizontal=True)
+    controls(data["cohorts"][audit_cohort])
+with evaluation_tab:
+    evaluation(data["evaluation"])
+with method_tab:
+    methodology(data)
