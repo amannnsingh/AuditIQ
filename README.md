@@ -2,7 +2,7 @@
 
 Audit IQ helps an internal audit team decide which transactions to review first and trace each review trigger back to its control evidence. It validates incoming files, stores canonical transactions in PostgreSQL, records audit and scoring runs, and keeps investigation history separate from the frozen holdout evaluation.
 
-**[Open the live Audit IQ demo](https://auditiq-amannnsingh.streamlit.app/)** · Read-only PaySim aggregates on Streamlit Community Cloud. If the app is asleep, use the wake button.
+**[Open the live Audit IQ demo](https://auditiq-amannnsingh.streamlit.app/)** · Six pages cover the financial overview, audit controls, risk monitoring, a fictional investigation walkthrough, frozen evaluation and methodology. If the app is asleep, use the wake button.
 
 ## What it does
 

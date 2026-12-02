@@ -11,3 +11,5 @@ The corrected local Desktop export is `data/reports/powerbi/AuditIQ-Updated.pbix
 Phase 8B published the reviewed source to [AuditIQ](https://github.com/amannnsingh/AuditIQ). Original project materials are MIT licensed. Imported PBIX files, PaySim rows and operational outputs remain local.
 
 Phase 8C runs a separate, read-only [public demo](https://auditiq-amannnsingh.streamlit.app/) from the attributed aggregate bundle. The local PostgreSQL workspace remains independent.
+
+The six-page public demo passed live acceptance. Investigation selections are illustrative and session-only. The public aggregate bundle and frozen fingerprint were preserved.
