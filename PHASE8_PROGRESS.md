@@ -72,3 +72,5 @@ Phase 8C is complete. The local PostgreSQL application remains separate.
 - Created the public report tour, redaction ledger, ten source-exact DAX examples and two-minute recruiter script with recording storyboard.
 - Added the static Power BI section to About the Project. The public app keeps its existing six routes and dependency list.
 - Local acceptance passed: 4 existing demo tests, three showcase images rendered by AppTest, five JPEG metadata checks and all showcase relative links. Verified the model, aggregate bundle and local application files were unchanged and the PBIX remains ignored.
+- Published the reviewed showcase at 2b0a0da. Verified five remote image hashes and confirmed the remote tree excludes the local PBIX, data files and credentials.
+- Verified Community Cloud pulled the showcase. The live About page rendered the three Power BI images and links. All five other public routes still rendered. Phase 8D is complete. No report, model, frozen evaluation or local application changes were needed.

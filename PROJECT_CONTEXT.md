@@ -13,3 +13,5 @@ Phase 8B published the reviewed source to [AuditIQ](https://github.com/amannnsin
 Phase 8C runs a separate, read-only [public demo](https://auditiq-amannnsingh.streamlit.app/) from the attributed aggregate bundle. The local PostgreSQL workspace remains independent.
 
 The six-page public demo passed live acceptance. Investigation selections are illustrative and session-only. The public aggregate bundle and frozen fingerprint were preserved.
+
+Phase 8D published a [Power BI showcase](showcase/powerbi/README.md) and added it to the live About page. It uses five cropped or redacted Desktop screenshots and documents ten implemented DAX measures. The editable PBIP remains public, and the imported PBIX remains local.
