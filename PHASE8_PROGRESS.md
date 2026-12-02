@@ -38,3 +38,25 @@ Phase 8B publication is complete. Phase 8C and deployment await approval.
 - Final tests passed 57 local application tests in 21.979 seconds and two public demo tests in 1.810 seconds. Published the live link and documented free-tier hibernation.
 
 Phase 8C is complete. The local PostgreSQL application remains separate.
+
+### Six-page acceptance recovery
+
+| Task | Recovered status | Evidence or gap |
+| --- | --- | --- |
+| 8C.1 Free hosting | COMPLETE | Free Community Cloud deployment and Python 3.12 confirmed. |
+| 8C.2 Architecture | COMPLETE | Isolated Python entrypoint, two pins, no runtime database. |
+| 8C.3 Data | COMPLETE | Reconciled 16,259-byte CC BY-SA aggregate bundle and frozen fingerprint. |
+| 8C.4 Executive Overview | PARTIAL | Existing financial content verified, dedicated page pending. |
+| 8C.5 Audit Controls | PARTIAL | Verified execution summary is shared with risk. |
+| 8C.6 Risk Monitoring | PARTIAL | Verified category chart is shared with controls. |
+| 8C.7 Investigation Demo | PENDING | No illustrative workflow. |
+| 8C.8 Performance and Evaluation | PARTIAL | Frozen evaluation rendered, dedicated page pending. |
+| 8C.9 About the Project | PARTIAL | Existing methodology and attribution tab. |
+| 8C.10 UI and security | PARTIAL | Prior four tabs verified, six-page acceptance pending. |
+| 8C.11 Local testing | PARTIAL | 57 regression and two prior demo tests passed. New navigation and walkthrough need coverage. |
+| 8C.12 GitHub update | PARTIAL | Existing four-tab release published at 9c3562b. |
+| 8C.13 Cloud deployment | PARTIAL | Existing URL is live, final six-page revision pending. |
+| 8C.14 Public acceptance | PARTIAL | Four-tab live evidence exists. |
+| 8C.15 Documentation | PARTIAL | URL and instructions exist, acceptance needs the six-page checkpoint. |
+- 8C.4–8C.9: Implemented six actual Streamlit pages using top navigation. Reused existing aggregates; separated audit and risk, added derived review KPIs, and added three fictional guided scenarios with no persistence.
+- 8C.10–8C.11: Passed four demo tests with DB variables unset. Checked the aggregate field allowlist, review-strategy reconciliation and fictional case flow. Local source, tests, dependencies and aggregate bundle are unchanged. Existing 57-test regression evidence remains applicable to the unchanged local application.

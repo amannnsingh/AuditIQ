@@ -5,8 +5,6 @@ from pathlib import Path
 import plotly.graph_objects as go
 import streamlit as st
 
-st.set_page_config(page_title="Audit IQ · Financial Risk & Audit Analytics", page_icon="📊", layout="wide")
-
 DATA = Path(__file__).resolve().parent / "data" / "aggregates.json"
 TEAL, BLUE, AMBER, NAVY = "#0F766E", "#356A9A", "#B57820", "#14283C"
 STRATEGIES = {
@@ -75,6 +73,30 @@ def overview(cohort):
 
 
 def controls(cohort):
+    st.subheader("Finding records by classification")
+    series = cohort["findings"]
+    chart(go.Bar(
+        x=[row["classification"].replace("_", " ").title() for row in series],
+        y=[row["findings"] for row in series], marker_color=TEAL,
+        hovertemplate="%{x} · %{y:,} findings<extra></extra>",
+    ), "", "Finding records")
+    st.caption("One transaction can produce several finding records. Diagnostic findings help assess data and control quality.")
+    st.subheader("Audit control execution")
+    st.dataframe([
+        {"Control": row["rule_id"], "Rule": row["rule_name"], "Status": row["execution_status"],
+         "Eligible": row["eligible"], "Evaluated": row["evaluated"],
+         "Flagged": row["flagged"], "Finding records": row["exception_count"]}
+        for row in cohort["controls"]
+    ], hide_index=True, width="stretch")
+
+
+def risk_monitoring(cohort):
+    priority = sum(row["transactions"] for row in cohort["categories"]
+                   if row["risk_category"] in {"High", "Critical"})
+    metrics = st.columns(3)
+    metrics[0].metric("Weighted review triggers", f"{cohort['transaction_disposition']['weighted_review']:,}", border=True)
+    metrics[1].metric("High-priority transactions", f"{priority:,}", border=True)
+    metrics[2].metric("Diagnostic only", f"{cohort['transaction_disposition']['diagnostic_only']:,}", border=True)
     left, right = st.columns(2)
     with left:
         st.subheader("Risk categories")
@@ -87,21 +109,42 @@ def controls(cohort):
             hovertemplate="%{x} · %{y:,} transactions<extra></extra>",
         ), "", "Transactions")
     with right:
-        st.subheader("Finding records by classification")
-        series = cohort["findings"]
+        st.subheader("Transaction review disposition")
+        series = cohort["transaction_disposition"]
         chart(go.Bar(
-            x=[row["classification"].replace("_", " ").title() for row in series],
-            y=[row["findings"] for row in series], marker_color=TEAL,
-            hovertemplate="%{x} · %{y:,} findings<extra></extra>",
-        ), "", "Finding records")
-        st.caption("One transaction can produce several finding records. Diagnostic findings support review of data and control quality.")
-    st.subheader("Audit control execution")
-    st.dataframe([
-        {"Control": row["rule_id"], "Rule": row["rule_name"], "Status": row["execution_status"],
-         "Eligible": row["eligible"], "Evaluated": row["evaluated"],
-         "Flagged": row["flagged"], "Finding records": row["exception_count"]}
-        for row in cohort["controls"]
-    ], hide_index=True, width="stretch")
+            x=["Weighted review", "Diagnostic only", "Neither"],
+            y=[series["weighted_review"], series["diagnostic_only"], series["neither"]],
+            marker_color=[TEAL, AMBER, "#8293A2"],
+            hovertemplate="%{x} · %{y:,} transactions<extra></extra>",
+        ), "", "Transactions")
+    st.caption("Categories prioritize review. Diagnostic-only transactions have diagnostic findings and no weighted review trigger.")
+
+
+def investigation():
+    st.info("Illustrative walkthrough · fictional scenarios created for this demo. Your selections are not saved.")
+    cases = {
+        "Unusually large transfer": (
+            "R02 · High-value transactions", "A transfer is above its configured amount threshold.",
+            "Check the threshold for the transaction type and units, then request the authorization and purpose of the transfer.",
+            "Record the supporting documentation and escalate only if the exception remains unexplained.",
+        ),
+        "Possible duplicate payment": (
+            "R01 · Potential duplicate transactions", "Two payments share the configured matching fields and simulation hour.",
+            "Compare payment references and supporting records to distinguish a retry from separate legitimate payments.",
+            "Record which records were compared and escalate if a duplicate is substantiated.",
+        ),
+        "Balance discrepancy": (
+            "R03 · Balance reconciliation diagnostics", "A recorded balance change differs from its expected movement.",
+            "Review leg applicability and the reconciliation residual before interpreting the discrepancy.",
+            "Route an unresolved discrepancy to data-quality review. A diagnostic finding alone adds no review points.",
+        ),
+    }
+    scenario = st.selectbox("Illustrative scenario", list(cases))
+    control, signal, evidence, disposition = cases[scenario]
+    step = st.radio("Investigation step", ("Triage", "Review evidence", "Decide next action"), horizontal=True)
+    with st.container(border=True):
+        st.subheader(control)
+        st.write({"Triage": signal, "Review evidence": evidence, "Decide next action": disposition}[step])
 
 
 def evaluation(snapshot):
@@ -157,20 +200,26 @@ def methodology(data):
                 "[Audit IQ source and methodology](https://github.com/amannnsingh/AuditIQ)")
 
 
-data = load_data()
-st.title("Audit IQ")
-st.markdown("### Financial risk and internal audit analytics")
-st.caption("Read-only portfolio demo · Aggregate PaySim results")
-overview_tab, control_tab, evaluation_tab, method_tab = st.tabs(
-    ["Financial overview", "Risk and controls", "Holdout evaluation", "Methodology"]
-)
-with overview_tab:
-    financial_cohort = st.radio("Financial cohort", tuple(data["cohorts"]), index=1, horizontal=True)
-    overview(data["cohorts"][financial_cohort])
-with control_tab:
-    audit_cohort = st.radio("Audit cohort", tuple(data["cohorts"]), index=1, horizontal=True)
-    controls(data["cohorts"][audit_cohort])
-with evaluation_tab:
-    evaluation(data["evaluation"])
-with method_tab:
-    methodology(data)
+def choose_cohort(label):
+    cohorts = load_data()["cohorts"]
+    return cohorts[st.radio(label, tuple(cohorts), index=1, horizontal=True)]
+
+
+def main():
+    st.set_page_config(page_title="Audit IQ · Financial Risk & Audit Analytics", page_icon="📊", layout="wide")
+    pages = [
+        st.Page(lambda: overview(choose_cohort("Financial cohort")), title="Executive Overview", default=True),
+        st.Page(lambda: controls(choose_cohort("Audit cohort")), title="Audit Controls", url_path="audit-controls"),
+        st.Page(lambda: risk_monitoring(choose_cohort("Risk cohort")), title="Risk Monitoring", url_path="risk-monitoring"),
+        st.Page(investigation, title="Investigation Demo", url_path="investigation"),
+        st.Page(lambda: evaluation(load_data()["evaluation"]), title="Performance and Evaluation", url_path="evaluation"),
+        st.Page(lambda: methodology(load_data()), title="About the Project", url_path="about"),
+    ]
+    page = st.navigation(pages, position="top")
+    st.title(page.title)
+    st.caption("Audit IQ · Financial risk and internal audit analytics · Read-only PaySim demo")
+    page.run()
+
+
+if __name__ == "__main__":
+    main()

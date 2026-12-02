@@ -1,6 +1,6 @@
 # Audit IQ public demo
 
-A read-only Streamlit demonstration of the local Audit IQ workflow. Select Development or Holdout for financial and control views. Frozen strategy results always use the disjoint Holdout. The app reads the bundled JSON and needs only Streamlit and Plotly. It opens no database connection and implements no uploads, shared writes, transaction-level lookups or case-note access.
+A read-only Streamlit demonstration of the local Audit IQ workflow. Select Development or Holdout for financial and control views. Frozen strategy results always use the disjoint Holdout. The six pages are Executive Overview, Audit Controls, Risk Monitoring, Investigation Demo, Performance and Evaluation, and About the Project. Investigation uses fictional scenarios and fixed, session-only selections. The app reads the bundled JSON and needs only Streamlit and Plotly. It opens no database connection and implements no uploads, shared writes, transaction-level lookups or case-note access.
 
 [Open the deployed demo](https://auditiq-amannnsingh.streamlit.app/).
 

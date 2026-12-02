@@ -30,18 +30,33 @@ class PublicDemoTests(unittest.TestCase):
         high = strategies["D_score_ge_40"]
         self.assertEqual((high["tp"], high["fp"], high["fn"], high["tn"]), (181, 271, 391, 28467))
 
-    def test_cohort_switch_keeps_evaluation_frozen(self):
+    def test_overview_starts_and_changes_cohort(self):
         app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20).run()
         self.assertEqual(len(app.exception), 0)
-        self.assertEqual([tab.label for tab in app.tabs], [
-            "Financial overview", "Risk and controls", "Holdout evaluation", "Methodology",
-        ])
+        self.assertEqual(app.title[0].value, "Executive Overview")
         self.assertEqual(app.metric[0].value, "29,310")
-        self.assertEqual(app.metric[4].value, "40.04%")
         app.radio[0].set_value("Development").run()
         self.assertEqual(len(app.exception), 0)
         self.assertEqual(app.metric[0].value, "108,717")
-        self.assertEqual(app.metric[4].value, "40.04%")
+
+    def test_evaluation_switches_strategies_on_the_frozen_holdout(self):
+        app = AppTest.from_string(
+            "from public_demo.app import evaluation, load_data; evaluation(load_data()['evaluation'])",
+            default_timeout=20,
+        ).run()
+        self.assertEqual(len(app.exception), 0)
+        self.assertEqual(app.metric[0].value, "40.04%")
+        self.assertEqual(app.metric[4].value, "452")
         app.selectbox[0].set_value("A_all_findings").run()
         self.assertEqual(len(app.exception), 0)
-        self.assertEqual(app.metric[8].value, "14,201")
+        self.assertEqual(app.metric[4].value, "14,201")
+
+    def test_illustrative_walkthrough(self):
+        app = AppTest.from_string("from public_demo.app import investigation; investigation()").run()
+        self.assertEqual(len(app.exception), 0)
+        self.assertIn("fictional", app.info[0].value)
+        app.selectbox[0].set_value("Balance discrepancy")
+        app.radio[0].set_value("Decide next action").run()
+        self.assertEqual(len(app.exception), 0)
+        self.assertEqual(app.subheader[0].value, "R03 · Balance reconciliation diagnostics")
+        self.assertTrue(any("data-quality review" in entry.value for entry in app.markdown))
