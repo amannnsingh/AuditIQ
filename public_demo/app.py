@@ -6,6 +6,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 DATA = Path(__file__).resolve().parent / "data" / "aggregates.json"
+POWER_BI_SCREENSHOTS = Path(__file__).resolve().parents[1] / "showcase" / "powerbi" / "screenshots"
 TEAL, BLUE, AMBER, NAVY = "#0F766E", "#356A9A", "#B57820", "#14283C"
 STRATEGIES = {
     "A_all_findings": "A · All findings",
@@ -198,6 +199,37 @@ def methodology(data):
     st.markdown("[PaySim dataset](https://www.kaggle.com/datasets/ealaxi/paysim1) · "
                 "[Data license](https://creativecommons.org/licenses/by-sa/4.0/) · "
                 "[Audit IQ source and methodology](https://github.com/amannnsingh/AuditIQ)")
+    power_bi_showcase()
+
+
+def power_bi_showcase():
+    st.divider()
+    st.subheader("Power BI showcase")
+    st.caption("Static captures from the verified Power BI Desktop report. Detailed rows are withheld.")
+    st.markdown(
+        "PostgreSQL reporting views feed typed Power Query imports. Separate transaction, finding and score facts "
+        "preserve their own grain. DAX binds operational counts to the selected run and keeps frozen evaluation "
+        "separate from financial filters."
+    )
+    pages = (
+        ("Executive Financial Overview", "executive.jpg",
+         "Compare recorded value and volume by cohort, transaction type and simulation hour."),
+        ("Risk and Internal Control Monitoring", "risk-controls.jpg",
+         "Separate diagnostic findings from review triggers, check control coverage and compare frozen strategies."),
+        ("Transaction Investigation", "investigation.jpg",
+         "Drill into selected transactions, inspect balances and risk contributions, then return via the source tab."),
+    )
+    for title, filename, detail in pages:
+        with st.expander(title, expanded=filename == "executive.jpg"):
+            st.write(detail)
+            st.image(str(POWER_BI_SCREENSHOTS / filename), caption=title)
+    st.markdown(
+        "[Power BI walkthrough, DAX and evidence](https://github.com/amannnsingh/AuditIQ/tree/main/showcase/powerbi) · "
+        "[Editable PBIP project](https://github.com/amannnsingh/AuditIQ/tree/main/dashboards/powerbi/report) · "
+        "[Local setup and refresh](https://github.com/amannnsingh/AuditIQ/blob/main/docs/powerbi_setup.md)"
+    )
+    st.caption("Clone the repository and open AuditIQ.pbip in Power BI Desktop with its adjacent folders. "
+               "Local refresh uses the read-only PostgreSQL reporting role.")
 
 
 def choose_cohort(label):

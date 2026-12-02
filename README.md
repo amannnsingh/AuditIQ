@@ -42,6 +42,8 @@ Workload reduction is relative to reviewing every holdout transaction. The high-
 
 ![Power BI aggregate reconciliation](docs/screenshots/powerbi-reconciliation.jpg)
 
+**[Power BI showcase](showcase/powerbi/README.md)** · Three genuine Desktop page captures, ten implemented DAX examples and a two-minute recruiter walkthrough.
+
 ## Run locally on Windows
 
 Verified with Python 3.12.2 and a local PostgreSQL server reporting version 19.0. Install PostgreSQL first. Use an existing dedicated Audit IQ database or follow the [database setup guide](docs/etl_pipeline.md) to create one. Copy `.env.example` to `.env` and set your local credentials there. The setup script in the guide accepts credentials through hidden prompts.

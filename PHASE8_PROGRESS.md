@@ -64,3 +64,11 @@ Phase 8C is complete. The local PostgreSQL application remains separate.
 - Live PostgreSQL read-only checks reconfirmed 1,058,803 transactions and the frozen fingerprint. Cloud logs confirmed the update was pulled. Restarted the app after the viewer remained on its loading screen.
 - 8C.13–8C.14 COMPLETE. The existing [public deployment](https://auditiq-amannnsingh.streamlit.app/) served all six routes after one reboot. Executive changed from 29,310 Holdout to 108,717 Development transactions. Audit rendered the five-control execution table with R05 disabled in Holdout. Risk showed 647 weighted triggers and 452 high-priority transactions. The fictional investigation changed its evidence prompt. Evaluation retained Strategy D's frozen results and switched to Strategy A with 14,201 reviewed. About showed dataset attribution and provenance.
 - 8C.15 COMPLETE. Updated the README, context and next steps. Final scope consists of the six public pages and documentation. The local application and aggregate bundle were preserved.
+
+## Phase 8D Power BI showcase
+
+- Read the verified Phase 7–8C handoff and inspected the editable model and local 35,276,955-byte PBIX. Reviewed the existing screenshot pixels and identified mislabeled or duplicated captures. Public copies will exclude detailed rows and account IDs.
+- Captured the genuine Risk and Control page using the existing open PBIX without refreshing or saving changes. Prepared separate metadata-free crops for Executive, Risk, Investigation, combined filters and frozen evaluation. Withheld all row-level table contents and account rankings from the showcase.
+- Created the public report tour, redaction ledger, ten source-exact DAX examples and two-minute recruiter script with recording storyboard.
+- Added the static Power BI section to About the Project. The public app keeps its existing six routes and dependency list.
+- Local acceptance passed: 4 existing demo tests, three showcase images rendered by AppTest, five JPEG metadata checks and all showcase relative links. Verified the model, aggregate bundle and local application files were unchanged and the PBIX remains ignored.
